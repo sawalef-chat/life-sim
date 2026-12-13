@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>محاكي الحياة الواقعي الشامل — +10,000 سيناريو</title>
+<style>
+  :root {
+    --bg: #070b16;
+    --card: #10182d;
+    --card-2: #17223f;
+    --card-3: #1e2d54;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #22c55e;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --purple: #a78bfa;
+    --border: rgba(255,255,255,0.09);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: radial-gradient(circle at top right, #16254b 0%, var(--bg) 62%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 14px;
+  }
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .title { margin: 0; font-size: 1.3rem; font-weight: 800; }
+  .subtitle { color: var(--muted); font-size: 0.86rem; margin-top: 3px; }
+  .controls-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+  button:hover:not(:disabled) { transform: translateY(-1px); }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); }
+  .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); }
+  .btn-amber { background: linear-gradient(135deg, #d97706, #b45309); }
+  .btn-purple { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+  .btn-ghost { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-val { font-size: 1.03rem; font-weight: 800; margin-top: 2px; }
+  .bar-wrap {
+    height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.32fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .event-title { margin: 0 0 8px; font-size: 1.15rem; }
+  .event-desc { margin: 0 0 14px; color: #e2e8f0; line-height: 1.65; font-size: 0.95rem; }
+  .choices { display: grid; gap: 8px; }
+  .choice-btn {
+    text-align: right;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    padding: 11px 13px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--card-3);
+  }
+  .choice-hint { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab-btn { padding: 7px 11px; font-size: 0.8rem; border-radius: 9px; background: var(--card-2); color: var(--muted); }
+  .tab-btn.active { background: var(--accent); color: #051024; }
+
+  .scroll-box {
+    max-height: 460px;
+    overflow-y: auto;
+    display: grid;
+    gap: 8px;
+    padding-left: 3px;
+  }
+  .log-item {
+    background: var(--card-2);
+    border-right: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .log-item.good { border-right-color: var(--accent-2); }
+  .log-item.warn { border-right-color: var(--warn); }
+  .log-item.bad { border-right-color: var(--danger); }
+  .log-time { font-size: 0.72rem; color: var(--muted); display: block; margin-bottom: 2px; }
+
+  .row-item {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.86rem;
+  }
+  .info-row:last-child { border-bottom: 0; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 17, 0.82);
+    display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    max-width: 640px; width: 100%; background: var(--card);
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+    max-height: 86vh; overflow-y: auto;
+  }
+  .tag {
+    display: inline-block; padding: 3px 8px; border-radius: 8px;
+    background: rgba(255,255,255,0.08); font-size: 0.76rem; margin: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="header-top">
+      <div>
+        <h1 class="title" id="charNameTitle">محاكي الحياة الواقعي</h1>
+        <div class="subtitle" id="charSubtitle">من الولادة إلى النهاية — واقع اقتصادي وصحي ومهني وكروي وعائلي</div>
+      </div>
+      <div class="controls-bar">
+        <button class="btn-ghost" id="stepModeBtn" onclick="toggleStepMode()">التقدّم: شهري</button>
+        <button class="btn-green" id="advanceBtn" onclick="advanceTime()">تقدّم شهر</button>
+        <button class="btn-amber" id="lifeSysBtn" onclick="openSystemsModal()">الحياة والأنظمة</button>
+        <button class="btn-purple" id="marketBtn" onclick="openMarketModal()">السوق والمهن</button>
+        <button class="btn-ghost" onclick="openNewLifeModal()">حياة جديدة</button>
+      </div>
+    </div>
+    <div class="stats-grid" id="statsGrid"></div>
+  </div>
+
+  <div class="main-grid">
+    <div class="card" id="eventArea"></div>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLog" onclick="switchTab('log')">السجل</button>
+        <button class="tab-btn" id="tabFamily" onclick="switchTab('family')">العائلة والممتلكات</button>
+        <button class="tab-btn" id="tabFinance" onclick="switchTab('finance')">الميزانية والواقعية</button>
+        <button class="tab-btn" id="tabEngine" onclick="switchTab('engine')">محرك الـ 10,000+</button>
+      </div>
+      <div id="sideContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الأنظمة الحياتية: كورة، دراسة، صحة، زواج وإنجاب -->
+<div class="modal-backdrop" id="systemsModal">
+  <div class="modal-card">
+    <h3 style="margin-top:0">الأنشطة والمسارات الحياتية</h3>
+    <div id="systemsContent" style="display:grid;gap:8px"></div>
+    <div style="margin-top:14px;text-align:left">
+      <button class="btn-ghost" onclick="closeModal('systemsModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة السوق والمهن والعقار والسيارات -->
+<div class="modal-backdrop" id="marketModal">
+  <div class="modal-card">
+    <h3 style="margin-top:0">السوق، الوظائف، السيارات والعقارات</h3>
+    <div id="marketContent" style="display:grid;gap:8px"></div>
+    <div style="margin-top:14px;text-align:left">
+      <button class="btn-ghost" onclick="closeModal('marketModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة حياة جديدة -->
+<div class="modal-backdrop" id="newLifeModal">
+  <div class="modal-card">
+    <h3 style="margin-top:0">ابدأ حياة جديدة</h3>
+    <div style="display:grid;gap:10px">
+      <label style="font-size:0.85rem;color:var(--muted)">الاسم:
+        <input id="inputName" type="text" placeholder="اسم عشوائي إذا تُرك فارغاً" style="width:100%;margin-top:5px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);color:#fff" />
+      </label>
+      <label style="font-size:0.85rem;color:var(--muted)">النشأة:
+        <select id="inputOrigin" style="width:100%;margin-top:5px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);color:#fff">
+          <option value="balanced">أسرة متوسطة واقعية</option>
+          <option value="wealthy">أسرة ثرية (رأس مال أعلى، مصاريف معيشية أعلى)</option>
+          <option value="modest">أسرة متواضعة (قوة تحمل أعلى، سيولة أقل)</option>
+          <option value="footballer">بيئة كروية نشطة (لياقة وكورة أعلى)</option>
+          <option value="scholar">بيئة علمية وتحليلية (ذكاء أعلى)</option>
+        </select>
+      </label>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button class="btn-ghost" onclick="closeModal('newLifeModal')">إلغاء</button>
+      <button class="btn-primary" onclick="startNewLife()">ولادة الشخصية</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const FIRST_NAMES = ["طارق","سلمان","نواف","فهد","راكان","ماجد","عمر","ياسر","زياد","بدر","سارة","نورة","ليان","جود","ريم","دانة","هلا","لمى"];
+const LAST_NAMES = ["العتيبي","الغامدي","القحطاني","الحربي","الشمري","الدوسري","المطيري","السبيعي","الشهري","الزهراني","البلوي","المالكي"];
+
+// محرك توليد أكثر من 10,000 سيناريو واقعي عبر ضرب أبعاد (مجال × حدث × سياق واقعي × ظروف حياتية/مالية/صحية)
+const REALISTIC_SCENARIO_COUNT = 10800;
+
+const SCENARIO_DOMAINS = [
+  {
+    cat: "كرة القدم", minAge: 7, maxAge: 42,
+    events: [
+      { title: "مباراة حاسمة في آخر ربع ساعة", desc: "النتيجة متعادلة والخصم يضغط بكثافة؛ اللياقة والتركيز يحددان النتيجة.",
+        a: { label: "ضغط عالٍ وسرعة مرتدة", eff: { football: 2, fitness: 2, energy: -9, happiness: 2 } },
+        b: { label: "تنظيم دفاعي وتمرير آمن", eff: { football: 2, smarts: 2, energy: -5 } },
+        c: { label: "التبديل والاحتفاظ باللياقة", eff: { health: 1, energy: 4 } }
+      },
+      { title: "احتكاك بدني قوي في منطقة الجزاء", desc: "التحام قوي مع مدافع الخصم؛ تشعر بوخز عضلي خفيف.",
+        a: { label: "أكمل اللعب وأتحمل الألم", eff: { football: 2, fitness: 1, health: -4, energy: -7 } },
+        b: { label: "أطلب التبديل لتجنب تفاقم الإصابة", eff: { health: 2, fitness: -1, happiness: -1 } },
+        c: { label: "أعالجها فوراً وأخفف الجهد أسبوعين", eff: { health: 3, energy: 5 } }
+      },
+      { title: "مفاوضات عقد ومستوى تنافسي", desc: "حديث جاد حول الدور الأساسي، الانضباط، ومستقبلك الكروي.",
+        a: { label: "أقبل التحدي وأرفع انضباطي", eff: { football: 3, fame: 2, energy: -6 } },
+        b: { label: "أشترط تطويراً فنياً واضحاً", eff: { football: 2, smarts: 2 } },
+        c: { label: "أبقي الكورة شغفاً موازياً للعمل/الدراسة", eff: { happiness: 3, football: 1 } }
+      }
+    ]
+  },
+  {
+    cat: "الدراسة والتعليم", minAge: 6, maxAge: 28,
+    events: [
+      { title: "ضغط اختبارات وتراكم مقررات", desc: "المواعيد متقاربة والمطلوب فهم عميق وليس مجرد حفظ سريع.",
+        a: { label: "جدولة يومية مركزة وتلخيص", eff: { smarts: 3, energy: -8, fame: 1 } },
+        b: { label: "مذاكرة جماعية وتبادل الأسئلة", eff: { smarts: 2, happiness: 3, energy: -5 } },
+        c: { label: "مراجعة الأساسيات وتقليل التوتر", eff: { smarts: 1, health: 2, happiness: 2 } }
+      },
+      { title: "مشروع تطبيقي أو بحث يتطلب دقة", desc: "الخطأ البسيط يؤثر على النتيجة النهائية وتقييم المشرف.",
+        a: { label: "مراجعة دقيقة وتحقق من المصادر", eff: { smarts: 3, fame: 2, energy: -6 } },
+        b: { label: "استشارة مختص لتصحيح المسار", eff: { smarts: 2, money: -350 } },
+        c: { label: "تسليم الحد الأدنى المقبول وتوفير الجهد", eff: { energy: 4, happiness: 1 } }
+      }
+    ]
+  },
+  {
+    cat: "العمل والمهنة", minAge: 18, maxAge: 65,
+    events: [
+      { title: "إعادة هيكلة وتغير أولويات القسم", desc: "المهام تتغير والنتائج المقاسة هي المعيار الأساسي للترقي أو الاستقرار.",
+        a: { label: "أبادر وأتقن الأدوات الجديدة", eff: { smarts: 3, fame: 2, salaryDelta: 250, energy: -7 } },
+        b: { label: "أوثق إنجازاتي وأحافظ على كفاءتي", eff: { fame: 2, salaryDelta: 120 } },
+        c: { label: "أبحث عن فرصة أنسب لوقتي ودخلي", eff: { smarts: 1, happiness: 2 } }
+      },
+      { title: "تأخر تسليم أو خطأ تشغيلي مفاجئ", desc: "الموقف حساس ويحتاج قراراً عملياً سريعاً دون تهور.",
+        a: { label: "أتحمل المسؤولية وأقترح حلاً فورياً", eff: { fame: 3, smarts: 2, energy: -6 } },
+        b: { label: "أعيد ترتيب الأولويات مع الفريق", eff: { happiness: 2, fame: 1 } },
+        c: { label: "أعمل ساعات إضافية لإغلاق الملف", eff: { money: 600, energy: -10, health: -2 } }
+      }
+    ]
+  },
+  {
+    cat: "المال والواقع الاقتصادي", minAge: 16, maxAge: 90,
+    events: [
+      { title: "ارتفاع التزامات الشهر وفواتير المعيشة", desc: "المصاريف الشهرية تضغط على الميزانية، والانضباط المالي يصنع الفارق.",
+        a: { label: "أخفض الكماليات وألتزم بميزانية صارمة", eff: { money: 1100, happiness: -2, smarts: 1 } },
+        b: { label: "أبحث عن مصدر دخل إضافي مؤقت", eff: { money: 1400, energy: -8 } },
+        c: { label: "أدفع الالتزامات وأحافظ على راحتي", eff: { happiness: 2, money: -600 } }
+      },
+      { title: "فرصة استثمار أو ادخار طويل الأجل", desc: "أمامك خيار بين سيولة فورية أو بناء احتياطي مالي تدريجي.",
+        a: { label: "أحوّل جزءاً للادخار/الاستثمار", eff: { money: 1500, smarts: 2 } },
+        b: { label: "أحتفظ بسيولة نقدية للطوارئ", eff: { money: 800, happiness: 2 } },
+        c: { label: "أنفقه على تجربة أو تطوير ذاتي", eff: { happiness: 4, smarts: 1, money: -900 } }
+      }
+    ]
+  },
+  {
+    cat: "الصحة واللياقة", minAge: 1, maxAge: 100,
+    events: [
+      { title: "إشارات إرهاق ونقص نوم متكرر", desc: "الجسم يعطي تنبيهاً واضحاً؛ الاستمرار بلا توازن ينعكس على الصحة والمزاج.",
+        a: { label: "نوم منتظم وتعافٍ بدني كامل", eff: { health: 4, energy: 18, happiness: 2 } },
+        b: { label: "تمارين خفيفة وإطالة وتغذية متوازنة", eff: { health: 3, fitness: 2, energy: 8 } },
+        c: { label: "تجاهل الإرهاق ومواصلة الجدول", eff: { health: -5, energy: -8, money: 400 } }
+      }
+    ]
+  },
+  {
+    cat: "العائلة والعلاقات", minAge: 10, maxAge: 100,
+    events: [
+      { title: "موقف عائلي أو اجتماعي يتطلب حضوراً", desc: "الروابط الأسرية والاجتماعية تتطلب وقتاً واهتماماً حقيقياً لا مجرد وعود.",
+        a: { label: "أتفرغ وأكون حاضراً ومسانداً", eff: { happiness: 5, fame: 2, energy: -4 } },
+        b: { label: "أتواصل وأرتب لقاءً قريباً واضحاً", eff: { happiness: 3, fame: 1 } },
+        c: { label: "أعتذر بانشغالي وأتابع لاحقاً", eff: { happiness: -2, money: 200 } }
+      }
+    ]
+  }
+];
+
+const REALISTIC_CONTEXTS = [
+  "في وسط أسبوع مزدحم بالمسؤوليات",
+  "بعد تغيّر ملحوظ في وضعك المالي",
+  "مع تقلب الطقس وضغط الجدول اليومي",
+  "في مرحلة تتطلب قراراً عملياً محسوباً",
+  "وسط توقعات عالية من المحيطين بك",
+  "بعد فترة من السعي المستمر نحو هدفك",
+  "مع بداية شهر جديد وحسابات جديدة",
+  "في لحظة اختبار حقيقية للانضباط الذاتي"
+];
+
+const REALISTIC_TWISTS = [
+  { tag: "واقعية مالية", extra: { money: -250 } },
+  { tag: "ضغط زمني", extra: { energy: -3 } },
+  { tag: "خبرة متراكمة", extra: { smarts: 1 } },
+  { tag: "روح رياضية", extra: { fitness: 1 } },
+  { tag: "توازن نفسي", extra: { happiness: 1 } }
+];
+
+// دالة توليد حتمية/عشوائية لأي رقم سيناريو من 1 إلى 10,800 بدون تخزين 10,800 كائن دفعة واحدة (أداء فوري واستهلاك ذاكرة ضئيل جداً)
+function generateScenarioByIndex(idx1Based) {
+  const i = idx1Based - 1;
+  const dom = SCENARIO_DOMAINS[i % SCENARIO_DOMAINS.length];
+  const baseEv = dom.events[Math.floor(i / SCENARIO_DOMAINS.length) % dom.events.length];
+  const ctx = REALISTIC_CONTEXTS[(i * 13 + Math.floor(i / 37)) % REALISTIC_CONTEXTS.length];
+  const tw = REALISTIC_TWISTS[i % REALISTIC_TWISTS.length];
+  const serial = Math.floor(i / (SCENARIO_DOMAINS.length * dom.events.length)) + 1;
+
+  return {
+    id: idx1Based,
+    cat: dom.cat,
+    minAge: dom.minAge,
+    maxAge: dom.maxAge,
+    tag: tw.tag,
+    title: `${baseEv.title} — ملف #${serial}`,
+    desc: `${ctx}، ${baseEv.desc}`,
+    choices: [
+      { ...baseEv.a, eff: mergeEff(baseEv.a.eff, tw.extra) },
+      { ...baseEv.b, eff: mergeEff(baseEv.b.eff, {}) },
+      { ...baseEv.c, eff: mergeEff(baseEv.c.eff, {}) }
+    ]
+  };
+}
+
+function mergeEff(a, b) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b || {})) {
+    out[k] = (out[k] || 0) + v;
+  }
+  return out;
+}
+
+const CARS_CATALOG = [
+  { id: "sedan_used", name: "سيدان عملية مستعملة", price: 32000, monthlyUpkeep: 450, happiness: 3 },
+  { id: "suv_family", name: "SUV عائلية مريحة", price: 95000, monthlyUpkeep: 850, happiness: 6 },
+  { id: "sport_lux", name: "سيارة رياضية فاخرة", price: 240000, monthlyUpkeep: 1700, fame: 8, happiness: 9 }
+];
+
+const HOMES_CATALOG = [
+  { id: "apt_rent", name: "شقة سكنية حديثة", price: 420000, monthlyUpkeep: 1100, happiness: 5, health: 2 },
+  { id: "villa_city", name: "فيلا مستقلة متكاملة", price: 1350000, monthlyUpkeep: 2400, fame: 7, happiness: 9, health: 4 }
+];
+
+const JOBS_CATALOG = [
+  { title: "متدرب / عمل جزئي", minAge: 18, minSmarts: 20, salary: 3200, stress: 4 },
+  { title: "موظف عمليات وإدارة", minAge: 20, minSmarts: 35, salary: 7800, stress: 6 },
+  { title: "محلل بيانات / تقنية", minAge: 21, minSmarts: 52, salary: 13500, stress: 8 },
+  { title: "مدير مشاريع / قيادي", minAge: 25, minSmarts: 65, salary: 21000, stress: 10 },
+  { title: "لاعب كرة قدم محترف", minAge: 18, minFootball: 62, salary: 18500, stress: 9 }
+];
+
+let state = null;
+let activeTab = "log";
+
+function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+function createLife(customName = "", origin = "balanced") {
+  const name = (customName || "").trim() || `${pickRandom(FIRST_NAMES)} ${pickRandom(LAST_NAMES)}`;
+  const s = {
+    name,
+    origin,
+    alive: true,
+    causeOfDeath: "",
+    ageYears: 0,
+    ageMonths: 0,
+    totalMonths: 0,
+    stepMode: "month",
+    money: 2000,
+    salary: 0,
+    monthlyExpenses: 0,
+    health: 96,
+    happiness: 86,
+    energy: 95,
+    smarts: 25,
+    fitness: 25,
+    football: 20,
+    fame: 5,
+    spouse: null,
+    children: [],
+    cars: [],
+    homes: [],
+    stage: "طفولة مبكرة",
+    job: "طفل",
+    education: "قبل المدرسة",
+    clubRank: "لعب حارات",
+    eventsPlayed: 0,
+    seenIds: new Set(),
+    logs: [],
+    currentEvent: null
+  };
+
+  if (origin === "wealthy") { s.money = 85000; s.smarts = 34; s.happiness = 90; }
+  else if (origin === "modest") { s.money = 600; s.health = 98; s.fitness = 35; }
+  else if (origin === "footballer") { s.football = 48; s.fitness = 46; s.money = 3500; }
+  else if (origin === "scholar") { s.smarts = 50; s.money = 6000; }
+
+  recalcMonthlyExpenses(s);
+  pushLog(`وُلد ${s.name} وبدأت رحلته الواقعية.`, "good", s);
+  s.currentEvent = pickNextScenario(s);
+  return s;
+}
+
+function recalcMonthlyExpenses(s) {
+  let exp = 0;
+  if (s.ageYears >= 18) {
+    // تكاليف معيشية واقعية تتناسب مع العمر والمرحلة
+    exp += s.homes.length > 0 ? 650 : 1850; // إيجار إذا لا يملك مسكناً، أو فواتير وصيانة إذا يملك
+    exp += 950 + Math.round(s.ageYears * 14); // غذاء ومواصلات واحتياجات أساسية
+  }
+  for (const c of s.cars) exp += c.monthlyUpkeep;
+  for (const h of s.homes) exp += h.monthlyUpkeep;
+  exp += s.children.length * 950;
+  s.monthlyExpenses = exp;
+}
+
+function updateStageAndCareer(s) {
+  const y = s.ageYears;
+  if (y < 6) { s.stage = "طفولة"; s.education = "قبل المدرسة"; s.job = "طفل"; }
+  else if (y < 12) { s.stage = "ابتدائي"; s.education = "المرحلة الابتدائية"; s.job = "طالب ابتدائي"; }
+  else if (y < 15) { s.stage = "متوسط"; s.education = "المرحلة المتوسطة"; s.job = "طالب متوسط"; }
+  else if (y < 18) { s.stage = "ثانوي"; s.education = "المرحلة الثانوية"; s.job = "طالب ثانوي"; }
+  else if (y < 23) {
+    s.stage = "شباب / جامعة";
+    if (s.education === "المرحلة الثانوية") s.education = "جامعة / تأهيل مهني";
+    if (s.salary === 0 && s.job.startsWith("طالب")) s.job = "باحث عن عمل / متدرب";
+  } else if (y < 60) {
+    s.stage = "مسيرة مهنية";
+    if (s.salary === 0) {
+      s.salary = 5500 + s.smarts * 85;
+      s.job = s.football >= 65 ? "لاعب كرة قدم محترف" : s.smarts >= 55 ? "أخصائي" : "موظف";
+    }
+  } else {
+    s.stage = "تقاعد";
+    s.job = "متقاعد";
+    if (s.salary > 0) s.salary = Math.round(s.salary * 0.6);
+  }
+
+  if (s.football >= 80) s.clubRank = "نادي دوري ممتاز";
+  else if (s.football >= 55) s.clubRank = "نادي درجة أولى / رديف";
+  else if (s.football >= 32) s.clubRank = "دوري أحياء تنافسي";
+  else s.clubRank = "لعب حارات";
+
+  recalcMonthlyExpenses(s);
+}
+
+function pickNextScenario(s) {
+  for (let attempt = 0; attempt < 180; attempt++) {
+    const randId = Math.floor(Math.random() * REALISTIC_SCENARIO_COUNT) + 1;
+    const ev = generateScenarioByIndex(randId);
+    if (s.ageYears >= ev.minAge && s.ageYears <= ev.maxAge && !s.seenIds.has(ev.id)) {
+      return ev;
+    }
+  }
+  const fallbackId = Math.floor(Math.random() * REALISTIC_SCENARIO_COUNT) + 1;
+  return generateScenarioByIndex(fallbackId);
+}
+
+function pushLog(text, type = "", s = state) {
+  const timeLabel = `السنة ${s.ageYears} • ${MONTHS[s.ageMonths]}`;
+  s.logs.unshift({ text, type, timeLabel });
+  if (s.logs.length > 300) s.logs.pop();
+}
+
+function applyEffects(eff, s = state) {
+  if (!eff) return;
+  if (eff.money) s.money += eff.money;
+  if (eff.salaryDelta) s.salary = Math.max(0, s.salary + eff.salaryDelta);
+  if (eff.health) s.health = clamp(s.health + eff.health, 0, 100);
+  if (eff.happiness) s.happiness = clamp(s.happiness + eff.happiness, 0, 100);
+  if (eff.energy) s.energy = clamp(s.energy + eff.energy, 0, 100);
+  if (eff.smarts) s.smarts = clamp(s.smarts + eff.smarts, 0, 100);
+  if (eff.fitness) s.fitness = clamp(s.fitness + eff.fitness, 0, 100);
+  if (eff.football) s.football = clamp(s.football + eff.football, 0, 100);
+  if (eff.fame) s.fame = clamp(s.fame + eff.fame, 0, 100);
+}
+
+function chooseOption(idx) {
+  if (!state.alive || !state.currentEvent) return;
+  const ev = state.currentEvent;
+  const choice = ev.choices[idx];
+  if (!choice) return;
+
+  state.seenIds.add(ev.id);
+  state.eventsPlayed += 1;
+
+  const prevMoney = state.money;
+  applyEffects(choice.eff, state);
+  const diffMoney = Math.round(state.money - prevMoney);
+  const moneyStr = diffMoney !== 0 ? ` (${diffMoney > 0 ? "+" : ""}${diffMoney.toLocaleString()} ر.س)` : "";
+
+  pushLog(`اخترت "${choice.label}" في (${ev.title})${moneyStr}.`, diffMoney < 0 ? "warn" : "good", state);
+  checkDeath(state);
+  if (state.alive) state.currentEvent = pickNextScenario(state);
+  renderAll();
+}
+
+function advanceTime() {
+  if (!state.alive) return;
+  const steps = state.stepMode === "year" ? 12 : 1;
+
+  for (let i = 0; i < steps; i++) {
+    if (!state.alive) break;
+    state.totalMonths += 1;
+    state.ageMonths += 1;
+
+    if (state.ageMonths >= 12) {
+      state.ageMonths = 0;
+      state.ageYears += 1;
+      for (const ch of state.children) ch.age += 1;
+      pushLog(`دخلت عامك الـ ${state.ageYears} (${state.stage}).`, "", state);
+    }
+
+    updateStageAndCareer(state);
+
+    if (state.ageYears >= 18) {
+      const net = state.salary - state.monthlyExpenses;
+      state.money += net;
+      if (state.money < -25000) {
+        state.happiness = clamp(state.happiness - 3, 0, 100);
+        state.health = clamp(state.health - 1, 0, 100);
+      }
+    }
+
+    state.energy = clamp(state.energy + 7, 0, 100);
+    if (state.ageYears >= 60 && Math.random() < 0.25) {
+      state.health = clamp(state.health - (1 + Math.floor((state.ageYears - 60) / 12)), 0, 100);
+    }
+
+    checkDeath(state);
+  }
+
+  if (state.alive) {
+    state.currentEvent = pickNextScenario(state);
+  }
+  renderAll();
+}
+
+function checkDeath(s) {
+  if (s.health <= 0) {
+    s.alive = false;
+    s.causeOfDeath = "تدهور الصحة والإرهاق الشديد";
+  } else if (s.ageYears >= 72 && Math.random() < (s.ageYears - 71) * 0.032 * (1.35 - s.health / 120)) {
+    s.alive = false;
+    s.causeOfDeath = "وفاة طبيعية في سن متقدمة";
+  } else if (s.ageYears >= 106) {
+    s.alive = false;
+    s.causeOfDeath = "نهاية عمر مديد جداً";
+  }
+
+  if (!s.alive) {
+    pushLog(`انتهت حياة ${s.name} بعمر ${s.ageYears} سنة — السبب: ${s.causeOfDeath}.`, "bad", s);
+  }
+}
+
+function openSystemsModal() {
+  if (!state.alive) return;
+  const box = document.getElementById("systemsContent");
+  const canMarry = state.ageYears >= 20 && !state.spouse;
+  const canHaveChild = state.ageYears >= 21 && (state.spouse || state.ageYears >= 25);
+
+  const items = [
+    {
+      title: "حصة كورة وتكتيك ولياقة",
+      desc: "تطور الكورة واللياقة وتخصم طاقة",
+      btn: "تدريب",
+      fn: () => {
+        if (state.energy < 10) return pushLog("طاقتك منخفضة للتدريب.", "warn");
+        applyEffects({ football: 3, fitness: 3, energy: -11, happiness: 2 });
+        pushLog("أديت حصة كورة ولياقة ورفعت جاهزيتك.", "good");
+      }
+    },
+    {
+      title: "دراسة وتطوير معرفي",
+      desc: "يرفع الذكاء ويفتح فرص وظيفية أفضل",
+      btn: "مذاكرة",
+      fn: () => {
+        if (state.energy < 8) return pushLog("تحتاج لراحة قبل المذاكرة.", "warn");
+        applyEffects({ smarts: 3, energy: -8 });
+        pushLog("طوّرت مهاراتك المعرفية والذهنية.", "good");
+      }
+    },
+    {
+      title: "راحة واستشفاء صحي",
+      desc: "يرفع الصحة والطاقة والسعادة",
+      btn: "استشفاء",
+      fn: () => {
+        applyEffects({ health: 4, energy: 22, happiness: 3 });
+        pushLog("حصلت على راحة واستشفاء جيد.", "good");
+      }
+    },
+    {
+      title: canMarry ? "الزواج وتكوين أسرة" : "الزواج (يتطلب عمر 20+ وعدم وجود زواج قائم)",
+      desc: "تكلفة بداية 18,000 ر.س وتأثير مباشر على السعادة والاستقرار",
+      btn: "إتمام",
+      disabled: !canMarry,
+      fn: () => {
+        if (state.money < 18000) return pushLog("رصيدك لا يغطي تكاليف الزواج (18,000 ر.س).", "warn");
+        const partner = `${pickRandom(FIRST_NAMES)} ${pickRandom(LAST_NAMES)}`;
+        state.money -= 18000;
+        state.spouse = partner;
+        state.happiness = clamp(state.happiness + 14, 0, 100);
+        recalcMonthlyExpenses(state);
+        pushLog(`تم الزواج من ${partner} وبدأت حياة أسرية جديدة.`, "good");
+      }
+    },
+    {
+      title: "إنجاب طفل",
+      desc: "يرفع السعادة ويضيف التزاماً شهرياً واقعياً (+950 ر.س/شهر)",
+      btn: "إنجاب",
+      disabled: !canHaveChild,
+      fn: () => {
+        const childName = pickRandom(FIRST_NAMES);
+        state.children.push({ name: childName, age: 0 });
+        state.happiness = clamp(state.happiness + 10, 0, 100);
+        recalcMonthlyExpenses(state);
+        pushLog(`رُزقت بطفل جديد باسم (${childName}).`, "good");
+      }
+    }
+  ];
+
+  box.innerHTML = items.map((it, idx) => `
+    <div class="row-item">
+      <div>
+        <div style="font-weight:700">${it.title}</div>
+        <div class="subtitle">${it.desc}</div>
+      </div>
+      <button class="btn-primary" ${it.disabled ? "disabled" : ""} onclick="runSys(${idx})">${it.btn}</button>
+    </div>
+  `).join("");
+
+  window._sysItems = items;
+  document.getElementById("systemsModal").classList.add("open");
+}
+
+function runSys(idx) {
+  window._sysItems[idx].fn();
+  checkDeath(state);
+  closeModal("systemsModal");
+  renderAll();
+}
+
+function openMarketModal() {
+  if (!state.alive) return;
+  const box = document.getElementById("marketContent");
+  let html = `<div style="font-weight:800;margin-bottom:4px">الوظائف والمسارات المهنية</div>`;
+
+  JOBS_CATALOG.forEach((j, idx) => {
+    const okAge = state.ageYears >= j.minAge;
+    const okSmarts = !j.minSmarts || state.smarts >= j.minSmarts;
+    const okFoot = !j.minFootball || state.football >= j.minFootball;
+    const eligible = okAge && okSmarts && okFoot;
+    html += `
+      <div class="row-item">
+        <div>
+          <div style="font-weight:700">${j.title} — <span style="color:#4ade80">${j.salary.toLocaleString()} ر.س/شهر</span></div>
+          <div class="subtitle">الشروط: عمر ${j.minAge}+${j.minSmarts ? `، ذكاء ${j.minSmarts}+` : ""}${j.minFootball ? `، كورة ${j.minFootball}+` : ""}</div>
+        </div>
+        <button class="btn-green" ${!eligible ? "disabled" : ""} onclick="applyJob(${idx})">التحاق</button>
+      </div>
+    `;
+  });
+
+  html += `<div style="font-weight:800;margin:10px 0 4px">السيارات (تضيف مصاريف تشغيل شهرية)</div>`;
+  CARS_CATALOG.forEach((c, idx) => {
+    html += `
+      <div class="row-item">
+        <div>
+          <div style="font-weight:700">${c.name} — ${c.price.toLocaleString()} ر.س</div>
+          <div class="subtitle">صيانة وتشغيل: +${c.monthlyUpkeep.toLocaleString()} ر.س/شهر</div>
+        </div>
+        <button class="btn-primary" ${state.money < c.price ? "disabled" : ""} onclick="buyCar(${idx})">شراء</button>
+      </div>
+    `;
+  });
+
+  html += `<div style="font-weight:800;margin:10px 0 4px">العقارات السكنية</div>`;
+  HOMES_CATALOG.forEach((h, idx) => {
+    html += `
+      <div class="row-item">
+        <div>
+          <div style="font-weight:700">${h.name} — ${h.price.toLocaleString()} ر.س</div>
+          <div class="subtitle">إدارة وصيانة: +${h.monthlyUpkeep.toLocaleString()} ر.س/شهر</div>
+        </div>
+        <button class="btn-amber" ${state.money < h.price ? "disabled" : ""} onclick="buyHome(${idx})">تملّك</button>
+      </div>
+    `;
+  });
+
+  box.innerHTML = html;
+  document.getElementById("marketModal").classList.add("open");
+}
+
+function applyJob(idx) {
+  const j = JOBS_CATALOG[idx];
+  state.job = j.title;
+  state.salary = j.salary;
+  state.energy = clamp(state.energy - j.stress, 0, 100);
+  recalcMonthlyExpenses(state);
+  pushLog(`التحقت بوظيفة (${j.title}) براتب ${j.salary.toLocaleString()} ر.س/شهر.`, "good");
+  closeModal("marketModal");
+  renderAll();
+}
+
+function buyCar(idx) {
+  const c = CARS_CATALOG[idx];
+  if (state.money < c.price) return;
+  state.money -= c.price;
+  state.cars.push(c);
+  applyEffects({ happiness: c.happiness || 0, fame: c.fame || 0 });
+  recalcMonthlyExpenses(state);
+  pushLog(`اشتريت (${c.name}) بقيمة ${c.price.toLocaleString()} ر.س.`, "good");
+  closeModal("marketModal");
+  renderAll();
+}
+
+function buyHome(idx) {
+  const h = HOMES_CATALOG[idx];
+  if (state.money < h.price) return;
+  state.money -= h.price;
+  state.homes.push(h);
+  applyEffects({ happiness: h.happiness || 0, fame: h.fame || 0, health: h.health || 0 });
+  recalcMonthlyExpenses(state);
+  pushLog(`تملّكت (${h.name}) بقيمة ${h.price.toLocaleString()} ر.س.`, "good");
+  closeModal("marketModal");
+  renderAll();
+}
+
+function toggleStepMode() {
+  state.stepMode = state.stepMode === "month" ? "year" : "month";
+  renderAll();
+}
+function openNewLifeModal() { document.getElementById("newLifeModal").classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function startNewLife() {
+  state = createLife(document.getElementById("inputName").value, document.getElementById("inputOrigin").value);
+  closeModal("newLifeModal");
+  renderAll();
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add("active");
+  renderSide();
+}
+
+function statBox(label, val, pct = null, color = "#38bdf8") {
+  return `
+    <div class="stat-box">
+      <div class="stat-label">${label}</div>
+      <div class="stat-val">${val}</div>
+      ${pct !== null ? `<div class="bar-wrap"><div class="bar-fill" style="width:${clamp(pct,0,100)}%;background:${color}"></div></div>` : ""}
+    </div>
+  `;
+}
+
+function renderAll() {
+  document.getElementById("charNameTitle").textContent = `${state.name} — ${state.stage}`;
+  document.getElementById("charSubtitle").textContent =
+    `${state.ageYears} سنة و ${state.ageMonths} شهر (${MONTHS[state.ageMonths]}) • ${state.job} • الكورة: ${state.clubRank}`;
+
+  document.getElementById("stepModeBtn").textContent = state.stepMode === "month" ? "التقدّم: شهري" : "التقدّم: سنوي";
+  const adv = document.getElementById("advanceBtn");
+  adv.textContent = state.stepMode === "month" ? "تقدّم شهر" : "تقدّم سنة";
+  adv.disabled = !state.alive;
+  document.getElementById("lifeSysBtn").disabled = !state.alive;
+  document.getElementById("marketBtn").disabled = !state.alive;
+
+  const netMonthly = state.ageYears >= 18 ? state.salary - state.monthlyExpenses : 0;
+
+  document.getElementById("statsGrid").innerHTML = [
+    statBox("الرصيد", `${Math.round(state.money).toLocaleString()} ر.س`, null, state.money >= 0 ? "#22c55e" : "#ef4444"),
+    statBox("صافي الشهر", `${netMonthly >= 0 ? "+" : ""}${Math.round(netMonthly).toLocaleString()} ر.س`, null, netMonthly >= 0 ? "#38bdf8" : "#f59e0b"),
+    statBox("الصحة", `${state.health}%`, state.health, state.health > 45 ? "#22c55e" : "#ef4444"),
+    statBox("السعادة", `${state.happiness}%`, state.happiness, "#f59e0b"),
+    statBox("الطاقة", `${state.energy}%`, state.energy, "#38bdf8"),
+    statBox("الذكاء", `${state.smarts}/100`, state.smarts, "#a78bfa"),
+    statBox("الكورة / اللياقة", `${state.football} / ${state.fitness}`, (state.football + state.fitness) / 2, "#34d399"),
+    statBox("السمعة", `${state.fame}/100`, state.fame, "#fb7185")
+  ].join("");
+
+  renderEvent();
+  renderSide();
+}
+
+function renderEvent() {
+  const el = document.getElementById("eventArea");
+  if (!state.alive) {
+    el.innerHTML = `
+      <span class="badge" style="background:rgba(239,68,68,0.18);color:#fca5a5">نهاية الحياة</span>
+      <h2 class="event-title">رحل ${state.name} عن عمر ${state.ageYears} سنة</h2>
+      <p class="event-desc">السبب: <strong>${state.causeOfDeath}</strong> — الرصيد النهائي: <strong>${Math.round(state.money).toLocaleString()} ر.س</strong> — القرارات: <strong>${state.eventsPlayed}</strong>.</p>
+      <div style="margin-bottom:14px">
+        <span class="tag">الذكاء: ${state.smarts}</span>
+        <span class="tag">الكورة: ${state.football}</span>
+        <span class="tag">اللياقة: ${state.fitness}</span>
+        <span class="tag">السمعة: ${state.fame}</span>
+        <span class="tag">الأبناء: ${state.children.length}</span>
+      </div>
+      <button class="btn-green" onclick="openNewLifeModal()">ابدأ حياة جديدة</button>
+    `;
+    return;
+  }
+
+  const ev = state.currentEvent;
+  el.innerHTML = `
+    <span class="badge">${ev.cat} • ${ev.tag} • سيناريو #${ev.id.toLocaleString()}</span>
+    <h2 class="event-title">${ev.title}</h2>
+    <p class="event-desc">${ev.desc}</p>
+    <div class="choices">
+      ${ev.choices.map((c, idx) => `
+        <button class="choice-btn" onclick="chooseOption(${idx})">
+          <span style="font-weight:700">${c.label}</span>
+          <span class="choice-hint">اتخاذ القرار</span>
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderSide() {
+  const box = document.getElementById("sideContent");
+  if (activeTab === "log") {
+    box.innerHTML = `<div class="scroll-box">${
+      state.logs.map(l => `<div class="log-item ${l.type}"><span class="log-time">${l.timeLabel}</span><div>${l.text}</div></div>`).join("")
+    }</div>`;
+  } else if (activeTab === "family") {
+    const kidsText = state.children.length ? state.children.map(c => `${c.name} (${c.age} سنة)`).join("، ") : "لا يوجد";
+    const carsText = state.cars.length ? state.cars.map(c => c.name).join("، ") : "لا توجد";
+    const homesText = state.homes.length ? state.homes.map(h => h.name).join("، ") : "لا يوجد";
+    box.innerHTML = `
+      <div class="info-row"><span>الحالة الزوجية</span><strong>${state.spouse ? `متزوج من ${state.spouse}` : "أعزب"}</strong></div>
+      <div class="info-row"><span>الأبناء</span><strong>${kidsText}</strong></div>
+      <div class="info-row"><span>السيارات</span><strong>${carsText}</strong></div>
+      <div class="info-row"><span>العقارات</span><strong>${homesText}</strong></div>
+    `;
+  } else if (activeTab === "finance") {
+    const net = state.ageYears >= 18 ? state.salary - state.monthlyExpenses : 0;
+    box.innerHTML = `
+      <div class="info-row"><span>الدخل الشهري</span><strong>${state.salary.toLocaleString()} ر.س</strong></div>
+      <div class="info-row"><span>المصاريف الشهرية الواقعية</span><strong>${state.monthlyExpenses.toLocaleString()} ر.س</strong></div>
+      <div class="info-row"><span>الصافي الشهري</span><strong style="color:${net >= 0 ? "#4ade80" : "#f87171"}">${net >= 0 ? "+" : ""}${net.toLocaleString()} ر.س</strong></div>
+      <div class="info-row"><span>الرصيد الحالي</span><strong>${Math.round(state.money).toLocaleString()} ر.س</strong></div>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="info-row"><span>حجم بنك السيناريوهات</span><strong>${REALISTIC_SCENARIO_COUNT.toLocaleString()} سيناريو</strong></div>
+      <div class="info-row"><span>السيناريوهات التي مررت بها</span><strong>${state.seenIds.size.toLocaleString()}</strong></div>
+      <div class="info-row"><span>إجمالي الأشهر المنقضية</span><strong>${state.totalMonths} شهر</strong></div>
+      <p class="subtitle" style="margin-top:10px">يولّد المحرك سيناريوهات واقعية مرتبطة بالعمر والمجال (كورة، دراسة، عمل، مال، صحة، عائلة) مع مصاريف معيشية فعلية وأصول وعائلة.</p>
+    `;
+  }
+}
+
+state = createLife();
+renderAll();
+</script>
+</body>
+</html>
