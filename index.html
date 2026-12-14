@@ -1,1 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>رحلة الحياة</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f8f5ed;--card:#fffefa;--green:#18785f;--green2:#25896d;--dark:#2b251c;--muted:#82745f;--line:#e8e3da;--shadow:0 8px 24px rgba(58,48,31,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:'Tajawal',-apple-system,BlinkMacSystemFont,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app-shell{max-width:560px;min-height:100dvh;margin:auto;padding-bottom:calc(88px + env(safe-area-inset-bottom))}.topbar{height:62px;padding:10px 20px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:18px;color:var(--green);display:flex;align-items:center;gap:8px}.brand-mark{width:28px;height:28px;border-radius:9px;background:#dcebe2;display:grid;place-items:center}.icon-btn,.glass-btn{border:1px solid rgba(255,255,255,.4);background:#e7eee8;color:var(--green);border-radius:50%;width:42px;height:42px;font-size:22px}.page{display:none;padding:8px 16px 22px}.page.active{display:block}.hero-card{position:relative;min-height:190px;border-radius:30px;padding:18px 18px 18px 132px;overflow:hidden;color:white;background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.15),transparent 30%),linear-gradient(125deg,#11654f,#238b6e);box-shadow:0 12px 24px #1b755022}.hero-card:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff17;border-radius:50%;left:-80px;bottom:-150px}.hero-actions{position:absolute;top:16px;left:15px;display:grid;gap:8px}.glass-btn{background:#ffffff16;color:white;border-color:#ffffff3b;width:39px;height:39px}.hero-info{position:relative;z-index:1;text-align:right}.date-pill{display:inline-flex;gap:7px;align-items:center;border:1px solid #ffffff40;background:#ffffff16;border-radius:20px;padding:5px 12px;font-size:13px}.hero-info h1{font-size:27px;margin:8px 0 0;font-weight:800}.hero-job{font-size:16px;font-weight:600}.hero-info p{margin:8px 0 0;color:#d6e9e1;font-size:14px}.dot{padding:0 6px}.avatar-wrap{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:94px;height:94px;border-radius:50%;background:#f8f5ed;border:4px solid #ffffff70;display:grid;place-items:center}.avatar{font-size:55px}.avatar-badge{position:absolute;bottom:-3px;right:-5px;background:#fff;color:var(--green);width:33px;height:33px;border-radius:50%;display:grid;place-items:center}.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:17px;margin-top:14px;box-shadow:var(--shadow)}.stats-panel{padding:17px}.traits{display:flex;justify-content:center;gap:7px;margin-bottom:16px}.trait{border:1px solid #d9d8ce;background:#f3f2ec;border-radius:20px;padding:5px 13px;font-size:13px;font-weight:700}.trait.selected{border-color:#39876f;background:#e1eee7;color:var(--green)}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}.stat-row{display:grid;grid-template-columns:1fr auto;gap:5px;font-size:13px;color:var(--muted)}.stat-row b{color:var(--dark)}.bar{grid-column:1/-1;height:7px;background:#e9e6df;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#23896b;border-radius:20px}.bar.gold i{background:#bd8a14}.bar.blue i{background:#3766ad}.bar.pink i{background:#b84c79}.social-stats{border-top:1px solid #eee9df;margin-top:16px;padding-top:13px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:8px}.social-stats b{display:block;color:var(--green);font-size:13px}.money-preview{display:flex;align-items:center;gap:12px;position:relative}.money-preview h2{font-size:24px;color:var(--green);margin:4px 0}.muted,small{color:var(--muted)}.money-icon{font-size:36px;margin-right:auto}.text-link{border:0;background:none;color:var(--green);font-weight:700;position:absolute;bottom:10px;left:15px;font-size:12px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin:23px 4px 8px}.section-heading h2{font-size:18px;margin:0}.age-chip,.count{border-radius:20px;background:#e1eee7;color:var(--green);padding:5px 12px;font-size:12px;font-weight:700}.event-card{display:flex;align-items:center;gap:12px}.event-icon{width:42px;height:42px;flex-shrink:0;border-radius:14px;background:#e5f0e9;display:grid;place-items:center;font-size:22px}.event-content{flex:1}.event-content b{font-size:15px}.event-content p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.6}.small-btn{border:0;background:#e2eee7;color:var(--green);border-radius:18px;padding:8px 12px;font-weight:700;font-size:12px;white-space:nowrap}.year-controls{display:flex;align-items:center;gap:12px;margin-top:18px}.year-btn,.primary-btn{border:0;background:var(--green);color:white;border-radius:24px;padding:15px 20px;font-weight:800;flex:1;box-shadow:0 7px 16px #18785f25}.year-btn span{margin-left:8px}.round-play{border:0;background:linear-gradient(#1fc879,#008b51);color:white;width:60px;height:60px;border-radius:50%;font-size:23px;box-shadow:inset 0 2px 4px #ffffff99,0 4px 10px #16764c44}.hint{text-align:center;font-size:11px;color:#9a907e}.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);height:calc(76px + env(safe-area-inset-bottom));padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fffdf8ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:10}.nav-item{border:0;background:none;color:#82745f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:58px;border-radius:22px}.nav-item span{font-size:24px}.nav-item small{font-size:11px}.nav-item.active{background:#e5eee7;color:var(--green);font-weight:800}.page-title{margin:12px 4px 20px}.page-title h1{font-size:27px;margin:0}.page-title p{margin:4px 0;color:var(--muted);font-size:13px}.profile-summary,.asset-row,.relationship-card,.education-card,.job-card{display:flex;align-items:center;gap:13px}.mini-avatar{width:54px;height:54px;border-radius:50%;background:#e5eee7;display:grid;place-items:center;font-size:30px}.profile-summary small,.asset-row small,.relationship-card small{display:block;margin-top:4px}.empty-state{color:var(--muted);font-size:13px;line-height:1.8}.outline-btn{background:transparent;border:1px solid #9dbdaf;color:var(--green);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:700}.love-icon,.card-icon,.asset-icon{font-size:30px}.relationship-card>div:nth-child(2),.education-card>div:nth-child(2),.job-card>div:nth-child(2),.asset-row>div{flex:1}.education-card p,.job-card p{margin:5px 0;color:var(--green);font-size:13px}.education-card small,.job-card small{font-size:11px}.list-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f0ece4;font-size:13px}.list-line:last-child{border:0}.list-line b{color:var(--green)}.full{width:100%;margin-top:14px}.balance-card{background:linear-gradient(130deg,#e1eee7,#fffefa)}.balance-card h2{color:var(--green);font-size:30px;margin:8px 0}.balance-card span{font-size:12px;color:var(--muted)}.asset-row{margin-top:10px}.asset-row small{font-size:11px}.activity-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.activity-card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:18px 12px;text-align:right;display:flex;flex-direction:column;gap:5px;box-shadow:var(--shadow);color:var(--dark)}.activity-card span{font-size:31px}.activity-card b{font-size:14px}.activity-card small{font-size:11px}.activity-note p{font-size:13px;color:var(--muted);margin-bottom:0}.toast{position:fixed;bottom:95px;left:50%;transform:translate(-50%,20px);background:#263d33;color:white;padding:11px 18px;border-radius:18px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}dialog{border:0;border-radius:26px;padding:22px;width:calc(100% - 34px);max-width:420px;background:var(--card);color:var(--dark);box-shadow:0 20px 80px #0003}dialog::backdrop{background:#171d18a8}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head h2{margin:0 0 15px}.close-btn{border:0;background:#eee9df;border-radius:50%;width:32px;height:32px;font-size:22px}label{display:block;font-size:13px;margin:12px 0;color:var(--muted)}input,select{display:block;width:100%;border:1px solid var(--line);background:white;border-radius:13px;padding:12px;margin-top:6px;color:var(--dark)}@media(min-width:560px){.app-shell{border-left:1px solid #eee8dc;border-right:1px solid #eee8dc;min-height:100vh}.bottom-nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}}@media(max-width:370px){.hero-card{padding-left:112px}.avatar-wrap{width:80px;height:80px}.avatar{font-size:46px}.hero-info h1{font-size:23px}.stats-grid{gap:12px}.social-stats{font-size:10px}}
 
+
+.expansion-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(120deg,#e1eee7,#fffefa)}.expansion-hero h2{margin:6px 0;color:var(--green);font-size:25px}.expansion-hero .primary-btn{flex:0 0 auto;padding:11px 14px;font-size:12px}.domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.domain-card{border:1px solid var(--line);background:var(--card);border-radius:17px;padding:13px;text-align:right;color:var(--dark);box-shadow:var(--shadow)}.domain-card b{display:block;font-size:13px}.domain-card small{display:block;margin-top:5px;font-size:11px}.scenario-box{border:1px solid #d9e8df;background:#f1f7f2;border-radius:18px;padding:14px;margin-top:12px;line-height:1.7}.scenario-box p{font-size:13px;margin:7px 0;color:var(--muted)}.scenario-actions{display:grid;gap:8px;margin-top:12px}.scenario-choice{border:1px solid #a9c6b7;background:#fff;border-radius:14px;padding:11px;text-align:right;color:var(--green);font-weight:700}.decision-history{font-size:12px;line-height:1.8;color:var(--muted)}.feature-list{max-height:55vh;overflow:auto;display:grid;gap:8px}.feature-item{border-bottom:1px solid var(--line);padding:9px 0;display:flex;justify-content:space-between;gap:8px;font-size:13px}.feature-item button{border:0;background:#e1eee7;color:var(--green);border-radius:12px;padding:6px 9px;font-weight:700;font-size:11px}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>رحلة الحياة</span></div>
+      <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">☷</button>
+    </header>
+
+    <main id="appMain">
+      <section class="page active" id="page-life">
+        <div class="hero-card">
+          <div class="hero-actions">
+            <button class="glass-btn" id="profileBtn">☷</button>
+            <button class="glass-btn" id="familyBtn">♟</button>
+          </div>
+          <div class="hero-info">
+            <div class="date-pill">▦ <span id="dateText">يناير 2026</span></div>
+            <h1 id="heroName">شخصيتك الجديدة</h1>
+            <div class="hero-job" id="heroJob">بداية رحلة جديدة</div>
+            <p><span id="heroAge">العمر 0 سنة</span> <span class="dot">•</span> <span id="heroCountry">السعودية 🇸🇦</span></p>
+          </div>
+          <div class="avatar-wrap"><div class="avatar" id="heroAvatar">👶</div><span class="avatar-badge">✦</span></div>
+        </div>
+
+        <section class="panel stats-panel">
+          <div class="traits">
+            <span class="trait">🌙 تدبير</span><span class="trait">🦁 شجاعة</span><span class="trait selected">🧠 عبقرية</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-row"><span>❤️ الصحة</span><b id="healthValue">100%</b><div class="bar"><i id="healthBar" style="width:100%"></i></div></div>
+            <div class="stat-row"><span>😊 السعادة</span><b id="happyValue">85%</b><div class="bar gold"><i id="happyBar" style="width:85%"></i></div></div>
+            <div class="stat-row"><span>🧠 الذكاء</span><b id="smartValue">10%</b><div class="bar blue"><i id="smartBar" style="width:10%"></i></div></div>
+            <div class="stat-row"><span>⚽ اللياقة</span><b id="fitnessValue">10%</b><div class="bar pink"><i id="fitnessBar" style="width:10%"></i></div></div>
+          </div>
+          <div class="social-stats"><span>ثقة العائلة <b id="familyValue">70%</b></span><span>الصداقات <b id="friendsValue">0</b></span><span>السمعة <b id="fameValue">0</b></span></div>
+        </section>
+
+        <section class="panel money-preview">
+          <div><span class="muted">الرصيد الحالي</span><h2 id="moneyValue">0 ر.س</h2><small id="incomeText">لا يوجد دخل ثابت حالياً</small></div>
+          <div class="money-icon">💰</div>
+          <button class="text-link" data-go="wallet">عرض المحفظة ←</button>
+        </section>
+
+        <div class="section-heading"><h2>حياتك</h2><span class="age-chip" id="stageChip">مرحلة الطفولة</span></div>
+        <section class="panel event-card">
+          <div class="event-icon">✨</div>
+          <div class="event-content"><b id="eventTitle">بداية الحكاية</b><p id="eventText">كل حياة تبدأ بخطوة صغيرة. اصنع اختياراتك وشاهد كيف تتغير قصتك.</p></div>
+          <button class="small-btn" id="eventAction">متابعة</button>
+        </section>
+        <div class="year-controls">
+          <button class="year-btn" id="nextYearBtn"><span>▶</span> السنة التالية</button>
+          <button class="round-play" id="quickYearBtn" aria-label="تقدم سنة">▶</button>
+        </div>
+        <p class="hint">كل سنة تمر تغيّر عمرك وأحداث حياتك واحتياجاتك.</p>
+      </section>
+
+      <section class="page" id="page-relationships">
+        <div class="page-title"><h1>العلاقات</h1><p>العائلة والأصدقاء وشريك الحياة</p></div>
+        <div class="panel profile-summary"><div class="mini-avatar" id="relAvatar">🧑</div><div><b id="relName">شخصيتك</b><small id="relAge">0 سنة</small></div></div>
+        <div class="section-heading"><h2>العائلة</h2><span class="count" id="familyCount">0</span></div>
+        <div class="panel empty-state" id="familyList">ستظهر هنا تفاصيل عائلتك مع تقدمك في الحياة.</div>
+        <div class="section-heading"><h2>الأصدقاء</h2><button class="outline-btn" id="makeFriendBtn">+ تعرّف على صديق</button></div>
+        <div class="panel empty-state" id="friendsList">لم تتعرف على أصدقاء بعد.</div>
+        <div class="section-heading"><h2>الحب والزواج</h2></div>
+        <div class="panel relationship-card"><div class="love-icon">💗</div><div><b id="loveStatus">لا يوجد شريك حياة</b><small>تتغير العلاقات حسب عمرك واختياراتك.</small></div><button class="small-btn" id="loveBtn">تعرّف</button></div>
+      </section>
+
+      <section class="page" id="page-work">
+        <div class="page-title"><h1>الدراسة والعمل</h1><p>ابنِ مستقبلك خطوة بخطوة</p></div>
+        <div class="panel education-card"><div class="card-icon">🎓</div><div><b>المسار التعليمي</b><p id="educationStatus">لم تبدأ الدراسة بعد</p><small id="educationDetail">ستبدأ رحلتك الدراسية في العمر المناسب.</small></div></div>
+        <div class="section-heading"><h2>المؤهلات</h2></div>
+        <div class="panel list-panel" id="degreesList"><div class="list-line"><span>التعليم الأساسي</span><b>غير مكتمل</b></div></div>
+        <div class="section-heading"><h2>الوظيفة</h2></div>
+        <div class="panel job-card"><div class="card-icon">💼</div><div><b id="jobTitle">لا توجد وظيفة</b><p id="jobSalary">الدخل الشهري: 0 ر.س</p><small id="jobDetail">أكمل تعليمك للوصول إلى فرص عمل أفضل.</small></div></div>
+        <button class="primary-btn full" id="jobBtn">البحث عن وظيفة</button>
+      </section>
+
+      <section class="page" id="page-assets">
+        <div class="page-title"><h1>الممتلكات</h1><p>أدر أموالك وممتلكاتك</p></div>
+        <div class="panel balance-card"><small>إجمالي الرصيد</small><h2 id="walletBalance">0 ر.س</h2><span>محفظتك الشخصية</span></div>
+        <div class="section-heading"><h2>الممتلكات</h2></div>
+        <div class="panel asset-row"><span class="asset-icon">🏠</span><div><b>السكن</b><small id="houseStatus">لا تملك منزلاً</small></div><button class="small-btn" id="houseBtn">شراء</button></div>
+        <div class="panel asset-row"><span class="asset-icon">🚗</span><div><b>السيارات</b><small id="carStatus">لا تملك سيارة</small></div><button class="small-btn" id="carBtn">شراء</button></div>
+        <div class="section-heading"><h2>الحسابات</h2></div>
+        <div class="panel list-panel"><div class="list-line"><span>الدخل الشهري</span><b id="walletIncome">0 ر.س</b></div><div class="list-line"><span>المصروفات التقديرية</span><b id="walletExpense">0 ر.س</b></div><div class="list-line"><span>المدخرات</span><b id="walletSavings">0 ر.س</b></div></div>
+      </section>
+
+      <section class="page" id="page-activities">
+        <div class="page-title"><h1>الأنشطة</h1><p>مارس هواياتك وطور مهاراتك</p></div>
+        <div class="activity-grid">
+          <button class="activity-card" data-activity="football"><span>⚽</span><b>كرة القدم</b><small>تطوير اللياقة والمهارة</small></button>
+          <button class="activity-card" data-activity="study"><span>📚</span><b>المذاكرة</b><small>زيادة الذكاء والتحصيل</small></button>
+          <button class="activity-card" data-activity="gym"><span>🏋️</span><b>النادي الرياضي</b><small>تحسين الصحة واللياقة</small></button>
+          <button class="activity-card" data-activity="friends"><span>☕</span><b>الخروج مع الأصدقاء</b><small>رفع السعادة والعلاقات</small></button>
+          <button class="activity-card" data-activity="rest"><span>🛌</span><b>الراحة</b><small>استعادة الصحة</small></button>
+          <button class="activity-card" data-activity="work"><span>🧰</span><b>عمل إضافي</b><small>كسب بعض المال</small></button>
+        </div>
+        <div class="panel activity-note"><b>نصيحة اليوم</b><p id="activityTip">وازن بين العمل والراحة والعلاقات لتحافظ على حياة سعيدة.</p></div>
+      </section>
+
+      <section class="page" id="page-world">
+        <div class="page-title"><h1>🌍 عالم الحياة</h1><p>أنظمة مترابطة ومواقف تتغير بحسب قراراتك وعُمرك وظروفك.</p></div>
+        <div class="panel expansion-hero"><div><b>موسوعة الأنظمة</b><h2 id="featureCount">220+ إضافة</h2><small>أنظمة الحياة موزعة على 22 مجالاً رئيسياً</small></div><button class="primary-btn" id="showFeaturesBtn">استكشف الأنظمة</button></div>
+        <div class="panel"><div class="section-heading" style="margin-top:0"><h2>🎭 محرك السيناريوهات</h2><span class="count" id="scenarioCount">1000+ سيناريو</span></div><p class="muted" style="font-size:13px;line-height:1.8">كل موقف يتأثر بمرحلتك العمرية ووضعك المالي وتعليمك وعلاقاتك. قراراتك تترك أثراً على أحداث السنوات القادمة.</p><div class="scenario-box" id="scenarioBox"><b>هل أنت مستعد لموقف جديد؟</b><p>ابدأ سيناريو تفاعلياً وشاهد كيف تتغير حياتك.</p></div><button class="primary-btn full" id="newScenarioBtn">ابدأ سيناريو جديد 🎲</button></div>
+        <div class="section-heading"><h2>مجالات الحياة</h2><span class="muted" id="domainCount">22 مجالاً</span></div><div id="domainGrid" class="domain-grid"></div>
+        <div class="panel"><b>سجل القرارات والنتائج</b><div id="decisionHistory" class="decision-history"><p class="empty-state">ستظهر هنا نتائج قراراتك المهمة.</p></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="life"><span>🌿</span><small>حياتي</small></button>
+      <button class="nav-item" data-page="relationships"><span>👨‍👩‍👧</span><small>العلاقات</small></button>
+      <button class="nav-item" data-page="work"><span>🎓</span><small>العمل</small></button>
+      <button class="nav-item" data-page="assets"><span>🏡</span><small>الممتلكات</small></button>
+      <button class="nav-item" data-page="activities"><span>⚽</span><small>الأنشطة</small></button>
+      <button class="nav-item" data-page="world"><span>🌍</span><small>العالم</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast"></div>
+  <dialog id="newLifeDialog">
+    <form method="dialog" id="newLifeForm">
+      <div class="dialog-head"><h2>ابدأ حياة جديدة</h2><button class="close-btn" value="cancel">×</button></div>
+      <label>اسم الشخصية<input id="newName" maxlength="24" placeholder="مثلاً: نواف"></label>
+      <label>بلد الميلاد<select id="newCountry"><option value="السعودية 🇸🇦">السعودية 🇸🇦</option><option value="فرنسا 🇫🇷">فرنسا 🇫🇷</option><option value="مصر 🇪🇬">مصر 🇪🇬</option><option value="الإمارات 🇦🇪">الإمارات 🇦🇪</option><option value="بريطانيا 🇬🇧">بريطانيا 🇬🇧</option></select></label>
+      <label>الوضع العائلي<select id="newFamily"><option value="متوسطة">عائلة متوسطة</option><option value="ثرية">عائلة ثرية</option><option value="محدودة الدخل">عائلة محدودة الدخل</option></select></label>
+      <button class="primary-btn full" id="createLifeBtn" value="default">ولادة الشخصية</button>
+    </form>
+  </dialog>
+  <script>
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('ar-SA',{maximumFractionDigits:0}).format(n)+' ر.س';
+const defaults = () => ({name:'شخصيتك الجديدة',country:'السعودية 🇸🇦',family:'متوسطة',age:0,month:1,year:2026,health:100,happy:85,smart:10,fitness:10,familyTrust:70,friends:0,fame:0,balance:0,income:0,job:'لا توجد وظيفة',education:'لم تبدأ الدراسة بعد',school:false,university:false,partner:false,married:false,children:0,house:false,car:false,dead:false,log:[]});
+let state = defaults();
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function save(){localStorage.setItem('rahletLifeSave',JSON.stringify(state));toast('تم حفظ حياتك بنجاح')}
+function load(){const raw=localStorage.getItem('rahletLifeSave');if(!raw){toast('لا يوجد حفظ سابق');return}try{state={...defaults(),...JSON.parse(raw)};render();toast('تم تحميل حياتك')}catch(e){toast('تعذر تحميل الحفظ')}}
+function addLog(msg){state.log.unshift(`عمر ${state.age}: ${msg}`);state.log=state.log.slice(0,30);$('eventTitle').textContent='حدث في حياتك';$('eventText').textContent=msg}
+function stage(){if(state.age<3)return 'مرحلة الرضاعة';if(state.age<6)return 'الطفولة المبكرة';if(state.age<13)return 'الابتدائية';if(state.age<16)return 'المتوسطة';if(state.age<19)return 'الثانوية';if(state.age<24)return 'التعليم العالي';if(state.age<60)return 'مرحلة العمل';return 'مرحلة التقاعد'}
+function avatar(){if(state.age<3)return '👶';if(state.age<13)return '🧒';if(state.age<19)return '🧑‍🎓';if(state.age<60)return '🧑';return '👴'}
+function render(){
+ $('heroName').textContent=state.name;$('heroAge').textContent=`${state.age} سنة`;$('heroCountry').textContent=state.country;$('heroJob').textContent=state.job;$('heroAvatar').textContent=avatar();$('dateText').textContent=`${state.month}/ ${state.year}`;$('stageChip').textContent=stage();
+ [['health','healthValue','healthBar'],['happy','happyValue','happyBar'],['smart','smartValue','smartBar'],['fitness','fitnessValue','fitnessBar']].forEach(([k,v,b])=>{$(v).textContent=Math.round(state[k])+'%';$(b).style.width=state[k]+'%'});
+ $('familyValue').textContent=state.familyTrust+'%';$('friendsValue').textContent=state.friends;$('fameValue').textContent=state.fame;
+ $('moneyValue').textContent=money(state.balance);$('walletBalance').textContent=money(state.balance);$('incomeText').textContent=state.income?`الدخل الشهري: ${money(state.income)}`:'لا يوجد دخل ثابت حالياً';
+ $('relName').textContent=state.name;$('relAge').textContent=state.age+' سنة';$('relAvatar').textContent=avatar();$('familyCount').textContent=state.children+(state.married?1:0);
+ $('loveStatus').textContent=state.married?'متزوج/ة':'لا يوجد شريك حياة';$('familyList').textContent=state.married?`شريك الحياة: علاقة مستقرة • الأبناء: ${state.children}`:'ستظهر هنا تفاصيل عائلتك مع تقدمك في الحياة.';$('friendsList').textContent=state.friends?`لديك ${state.friends} أصدقاء في حياتك.`:'لم تتعرف على أصدقاء بعد.';
+ $('educationStatus').textContent=state.education;$('educationDetail').textContent=state.age<6?'ستبدأ رحلتك الدراسية في العمر المناسب.':state.age<19?'واصل الدراسة لتحسين فرصك المستقبلية.':'يمكنك تطوير مؤهلاتك أو البحث عن عمل.';
+ $('jobTitle').textContent=state.job;$('jobSalary').textContent='الدخل الشهري: '+money(state.income);$('jobDetail').textContent=state.income?'استمر في تطوير مهاراتك للحصول على ترقية.':'أكمل تعليمك للوصول إلى فرص عمل أفضل.';
+ $('walletIncome').textContent=money(state.income);$('walletExpense').textContent=money(Math.round(state.income*.35));$('walletSavings').textContent=money(state.balance);
+ $('houseStatus').textContent=state.house?'تمتلك منزلاً':'لا تملك منزلاً';$('carStatus').textContent=state.car?'تمتلك سيارة':'لا تملك سيارة';
+ $('heroJob').textContent=state.job;
+}
+function nextYear(){
+ if(state.dead)return;
+ state.age++;state.month=1;state.year++;
+ state.health=Math.max(0,state.health-(state.age>65?3:state.age>45?1:0));
+ state.balance+=state.income*12;
+ state.balance-=Math.round((state.income?state.income*.3:150)*12);
+ let msg='';
+ if(state.age===1)msg='تحتفل بعيد ميلادك الأول. عائلتك ترعاك وتعتني بك.';
+ else if(state.age===6){msg='حان وقت دخول المدرسة الابتدائية!';state.education='المرحلة الابتدائية';state.school=true}
+ else if(state.age===13){msg='انتقلت إلى المرحلة المتوسطة.';state.education='المرحلة المتوسطة'}
+ else if(state.age===16){msg='بدأت المرحلة الثانوية، وبدأت ملامح مستقبلك تتضح.';state.education='المرحلة الثانوية'}
+ else if(state.age===18){msg='أنهيت مرحلة المدرسة. أمامك خيارات الدراسة الجامعية أو التدريب.';state.education='خريج الثانوية'}
+ else if(state.age===22){msg='أنهيت دراستك الجامعية وبدأت تبحث عن فرصتك المهنية.';state.education='بكالوريوس'}
+ else if(state.age===60){msg='وصلت إلى سن التقاعد. حان وقت الاستمتاع بثمار سنوات العمل.';state.job='متقاعد';state.income=0}
+ else {const events=['قضيت عاماً مليئاً بالتجارب الجديدة.','تعلمت مهارة جديدة وأصبحت أكثر خبرة.','قضيت وقتاً جميلاً مع العائلة.','واجهت تحدياً وتعلمت منه الكثير.'];msg=events[Math.floor(Math.random()*events.length)]}
+ if(state.age>75&&Math.random()<.12){state.dead=true;msg='توفيت بعد رحلة حياة طويلة.'}
+ addLog(msg);render();save();
+ if(state.dead){$('eventTitle').textContent='نهاية الرحلة';$('eventText').textContent=msg;toast('انتهت حياة شخصيتك')}
+}
+function activity(type){
+ if(state.dead)return;
+ const actions={
+ football:()=>{if(state.age<5)return 'ما زلت صغيراً على التدريب المنظم.';state.fitness=Math.min(100,state.fitness+5);state.happy=Math.min(100,state.happy+3);return 'لعبت كرة القدم وطورت لياقتك.'},
+ study:()=>{if(state.age<4)return 'أنت صغير على الدراسة حالياً.';state.smart=Math.min(100,state.smart+5);return 'قضيت وقتاً في المذاكرة وزاد ذكاؤك.'},
+ gym:()=>{if(state.age<15)return 'يمكنك ممارسة اللعب والحركة بدلاً من النادي.';state.fitness=Math.min(100,state.fitness+7);state.health=Math.min(100,state.health+2);return 'تمرنت في النادي وتحسنت لياقتك.'},
+ friends:()=>{if(state.age<5)return 'ستكوّن صداقات عندما تكبر قليلاً.';state.friends++;state.happy=Math.min(100,state.happy+5);return 'خرجت مع أصدقائك وصنعت ذكريات جميلة.'},
+ rest:()=>{state.health=Math.min(100,state.health+8);state.happy=Math.min(100,state.happy+2);return 'أخذت قسطاً من الراحة واستعدت نشاطك.'},
+ work:()=>{if(state.age<16)return 'أنت أصغر من سن العمل.';state.balance+=250;return 'أنجزت عملاً إضافياً وربحت 250 ريالاً.'}
+ };
+ const result=actions[type]();addLog(result);render();toast(result)
+}
+function createJob(){
+ if(state.age<18){toast('تحتاج إلى بلوغ 18 سنة على الأقل');return}
+ if(state.income){state.income=Math.round(state.income*1.15);addLog('حصلت على ترقية وزاد راتبك.')}
+ else {state.job=state.age>=22?'موظف مبتدئ':'موظف بدوام جزئي';state.income=state.age>=22?6500:2200;addLog('حصلت على وظيفة جديدة وبدأت تكسب راتباً شهرياً.')}
+ render();save();toast('تم تحديث وضعك الوظيفي')
+}
+function buy(kind){
+ const price=kind==='house'?180000:65000;
+ if(state[kind]){toast('أنت تملك هذا بالفعل');return}
+ if(state.balance<price){toast('رصيدك لا يكفي لإتمام الشراء');return}
+ state.balance-=price;state[kind]=true;addLog(kind==='house'?'اشتريت منزلاً جديداً.':'اشتريت سيارة جديدة.');render();save();toast('مبارك! تمت عملية الشراء')
+}
+function navigate(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ $('page-'+page).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
+$('nextYearBtn').onclick=nextYear;$('quickYearBtn').onclick=nextYear;$('eventAction').onclick=()=>toast('اضغط السنة التالية لمواصلة حياتك');
+$('makeFriendBtn').onclick=()=>{if(state.age<5){toast('ستكوّن صداقات عندما تكبر');return}state.friends++;state.happy=Math.min(100,state.happy+2);addLog('تعرفت على صديق جديد.');render();toast('أصبح لديك صديق جديد!')};
+$('loveBtn').onclick=()=>{if(state.age<18){toast('العلاقات العاطفية متاحة بعد سن 18');return}if(state.partner){toast('لديك شريك حياة بالفعل');return}state.partner=true;state.happy=Math.min(100,state.happy+5);$('loveStatus').textContent='بدأت علاقة عاطفية';addLog('تعرفت على شخص مميز وبدأت علاقة جديدة.');render();toast('بدأت علاقة جديدة 💗')};
+$('jobBtn').onclick=createJob;$('houseBtn').onclick=()=>buy('house');$('carBtn').onclick=()=>buy('car');
+document.querySelectorAll('[data-activity]').forEach(b=>b.onclick=()=>activity(b.dataset.activity));
+$('settingsBtn').onclick=()=>{if(confirm('هل تريد حفظ تقدمك الحالي؟'))save()};
+$('profileBtn').onclick=()=>toast(`${state.name} • ${state.age} سنة • ${stage()}`);
+$('familyBtn').onclick=()=>navigate('relationships');
+$('newLifeDialog').showModal();
+$('createLifeBtn').onclick=(e)=>{e.preventDefault();state=defaults();state.name=$('newName').value.trim()||'شخصية جديدة';state.country=$('newCountry').value;state.family=$('newFamily').value;state.balance=state.family==='ثرية'?50000:state.family==='متوسطة'?5000:500;state.happy=state.family==='ثرية'?90:80;addLog('وُلدت وبدأت رحلتك في الحياة.');$('newLifeDialog').close();render();save();toast('أهلاً بك في رحلة الحياة!')};
+$('newLifeDialog').addEventListener('cancel',e=>{if(state.age===0)e.preventDefault()});
+$('newLifeDialog').addEventListener('close',()=>{if(!state.log.length){state.name='شخصية تجريبية';addLog('وُلدت وبدأت رحلتك في الحياة.');render()}});
+render();
+
+// LIFE SIMULATION EXPANSION PACK: 220 systems + 1,000 contextual scenarios
+const FEATURE_DOMAINS = {"الصحة والطب": ["فحص دوري", "طبيب الأسرة", "طب الأسنان", "التأمين الصحي", "العمليات الجراحية", "العلاج الطبيعي", "الصحة النفسية", "التبرع بالدم", "إدارة الأمراض المزمنة", "الطوارئ"], "التعليم والتطوير": ["الحضانة", "المدرسة الابتدائية", "المرحلة المتوسطة", "الثانوية", "الاختبارات", "المنح الدراسية", "الجامعة", "الدراسات العليا", "التدريب المهني", "التعلم الذاتي"], "المهن والوظائف": ["السيرة الذاتية", "مقابلات العمل", "الدوام الجزئي", "العمل عن بعد", "الترقية", "تغيير المسار المهني", "الاستقالة", "التقاعد", "العمل الحر", "شبكة العلاقات المهنية"], "كرة القدم والرياضة": ["أكاديمية الناشئين", "اختبارات الأندية", "تدريبات اللياقة", "المباريات الودية", "الدوري المحلي", "الاحتراف الخارجي", "وكيل اللاعبين", "الإصابات الرياضية", "المنتخب الوطني", "الاعتزال الرياضي"], "الأعمال وريادة الأعمال": ["فكرة مشروع", "دراسة جدوى", "تأسيس شركة", "شريك مؤسس", "توظيف فريق", "تسويق المشروع", "إدارة المخزون", "خدمة العملاء", "التوسع", "بيع الشركة"], "المال والبنوك": ["حساب بنكي", "بطاقة مصرفية", "ميزانية شهرية", "صندوق طوارئ", "قرض شخصي", "سداد الديون", "الادخار", "الاستثمار", "الضرائب والرسوم", "التخطيط للتقاعد"], "العقارات والسكن": ["استئجار شقة", "شراء منزل", "الرهن العقاري", "تأثيث المنزل", "الصيانة", "الانتقال لمدينة", "شراء أرض", "تأجير عقار", "إدارة العقارات", "منزل العائلة"], "العلاقات والزواج": ["التعارف", "الصداقة", "المواعدة", "الخطوبة", "الزواج", "إدارة الخلافات", "الثقة", "الانفصال", "المصالحة", "الحياة الزوجية"], "الأبناء والتربية": ["الحمل والولادة", "رعاية الرضيع", "التطعيمات", "اختيار الحضانة", "التربية الإيجابية", "مصروف الأبناء", "الأنشطة المدرسية", "المراهقة", "التوجيه الدراسي", "استقلال الأبناء"], "العائلة والمجتمع": ["صلة الرحم", "الأجداد", "الإخوة", "المناسبات العائلية", "الجيران", "التطوع", "السمعة الاجتماعية", "المسؤوليات العائلية", "الخلافات الأسرية", "الإرث العائلي"], "السفر والهجرة": ["جواز السفر", "التأشيرات", "رحلة داخلية", "رحلة دولية", "الدراسة بالخارج", "العمل بالخارج", "الهجرة", "العودة للوطن", "السياحة الثقافية", "العيش في مدينة جديدة"], "القانون والمواطنة": ["الهوية الرسمية", "رخصة القيادة", "عقد العمل", "عقد الإيجار", "حقوق المستهلك", "المحكمة", "المحامي", "الغرامات", "التأمينات", "الخدمة المجتمعية"], "الترفيه والهوايات": ["القراءة", "الموسيقى", "الرسم", "الطبخ", "التصوير", "الألعاب", "التخييم", "الصيد", "البستنة", "صناعة المحتوى"], "الصحة البدنية": ["النوم", "التغذية", "شرب الماء", "المشي", "الجري", "تمارين القوة", "المرونة", "إدارة الوزن", "الاستشفاء", "الوقاية من الإصابات"], "الحياة الرقمية": ["الهاتف الذكي", "الحاسوب", "الأمن الرقمي", "الخصوصية", "التواصل الاجتماعي", "صناعة المحتوى", "الألعاب الإلكترونية", "التجارة الإلكترونية", "البرمجة", "الذكاء الاصطناعي"], "المركبات والتنقل": ["تعلم القيادة", "شراء سيارة", "صيانة السيارة", "التأمين على المركبة", "الوقود", "المواصلات العامة", "الدراجات", "السفر البري", "المخالفات المرورية", "السيارة الكهربائية"], "الشهرة والإعلام": ["أول ظهور إعلامي", "مقابلة تلفزيونية", "إدارة السمعة", "الجمهور", "المعجبون", "الإعلانات", "الرعاية التجارية", "الأزمات الإعلامية", "الجوائز", "الاعتزال الإعلامي"], "المخاطر والأزمات": ["فقدان الوظيفة", "أزمة مالية", "حادث", "حريق منزلي", "سرقة", "احتيال إلكتروني", "كوارث طبيعية", "نزاع قانوني", "فقدان شخص عزيز", "التعافي من أزمة"], "النمو الشخصي": ["تحديد الأهداف", "إدارة الوقت", "الثقة بالنفس", "الانضباط", "التفاوض", "القيادة", "حل المشكلات", "التحدث أمام الجمهور", "التوازن الحياتي", "التأمل"], "الثقافة والمجتمع": ["تعلم لغة", "زيارة متحف", "مهرجان محلي", "تبادل ثقافي", "تاريخ العائلة", "العمل الخيري", "المشاركة المدنية", "الرياضات الجماعية", "الفعاليات العامة", "التقاليد الاجتماعية"], "الحيوانات والطبيعة": ["اقتناء حيوان أليف", "رعاية كلب", "رعاية قط", "الطب البيطري", "تدريب الحيوانات", "المحميات الطبيعية", "الزراعة المنزلية", "الرحلات البرية", "حماية البيئة", "التطوع البيئي"], "الشيخوخة والإرث": ["التقاعد النشط", "رعاية الوالدين", "التخطيط الصحي", "الوصية", "نقل الخبرات", "رعاية الأحفاد", "إدارة التركة", "ذكريات العمر", "التصالح مع الماضي", "إرث العائلة"]};
+const FEATURE_LIST = Object.entries(FEATURE_DOMAINS).flatMap(([domain,items])=>items.map((name,index)=>({domain,name,id:domain+'-'+index})));
+const SCENARIO_BASES = [
+['فرصة دراسية','وصلتك فرصة قد تغيّر مستقبلك الدراسي.'],['اختبار موهبة','لاحظ أحدهم موهبة لديك وعرض عليك تطويرها.'],['عرض عمل','تلقيت عرضاً مهنياً بشروط تحتاج إلى التفكير.'],['خلاف عائلي','نشأ خلاف داخل العائلة ويحتاج إلى موقف حكيم.'],['صديق قديم','عاد صديق من الماضي وطلب مساعدتك.'],['فرصة استثمار','ظهرت أمامك فرصة مالية تحمل ربحاً ومخاطرة.'],['إصابة مفاجئة','شعرت بألم بعد نشاط بدني وقد تحتاج إلى الراحة.'],['انتقال سكن','ظهرت إمكانية الانتقال إلى منزل أو مدينة أخرى.'],['اختبار ولاء','مرّت علاقتك بموقف يتطلب الصراحة والوفاء.'],['دعوة سفر','تلقيت دعوة للسفر وقد تؤثر على التزاماتك.'],['مقابلة مهمة','لديك مقابلة قد تفتح لك باباً جديداً.'],['منافسة رياضية','تم ترشيحك للمشاركة في منافسة رياضية.'],['مشروع جانبي','فكرة صغيرة قد تتحول إلى مصدر دخل.'],['خبر عائلي','وصلتك أخبار جديدة تخص أحد أفراد العائلة.'],['ضغط دراسي','تراكمت عليك الواجبات والاختبارات.'],['شهرة مفاجئة','انتشر إنجاز لك وبدأ الناس يتحدثون عنه.'],['مشكلة مالية','ظهرت نفقات غير متوقعة في وقت حساس.'],['فرصة تطوع','دعيت للمشاركة في مبادرة تخدم مجتمعك.'],['تحدي صحي','تحتاج إلى تعديل بعض عاداتك اليومية.'],['قرار مصيري','أمامك طريقان ولكل منهما ثمن ومكسب.'],['موهبة كروية','لفت أداؤك الرياضي انتباه مدرب.'],['عرض شراكة','اقترح عليك شخص تأسيس عمل مشترك.'],['مصالحة','أصبح باب المصالحة مفتوحاً بعد خلاف.'],['مسؤولية جديدة','طُلب منك تحمل مسؤولية أكبر من السابق.'],['فرصة إعلامية','عُرضت عليك مقابلة أو مشاركة عامة.'],['تغيير تخصص','بدأت تشك في اختيارك الدراسي أو المهني.'],['مساعدة محتاج','قابلت شخصاً يحتاج إلى دعمك.'],['منافس قوي','ظهر منافس قد يدفعك لتطوير نفسك.'],['تجربة جديدة','أمامك نشاط لم تجربه من قبل.'],['قرار أسري','تحتاج الأسرة إلى قرار تتشاركون مسؤوليته.'],['إرث أو هدية','وصلتك منفعة مالية أو عينية غير متوقعة.'],['تأخر مستحقات','تأخر مبلغ كنت تعتمد عليه.'],['فرصة ترقية','أصبح تقدمك المهني محل تقدير.'],['انتقال دولي','ظهرت إمكانية العيش أو الدراسة في الخارج.'],['حيوان أليف','أفراد الأسرة يفكرون في تبني حيوان أليف.'],['موقف أخلاقي','يمكنك اختيار الطريق السهل أو التصرف بنزاهة.'],['ضغط اجتماعي','يشجعك المحيطون على قرار لا تريده تماماً.'],['إنجاز شخصي','اقتربت من تحقيق هدف عملت عليه طويلاً.'],['تحدي قيادة','أصبحت مسؤولاً عن فريق أو مجموعة.'],['مرحلة جديدة','تغيرت أولوياتك وبدأ فصل مختلف من حياتك.']
+];
+const SCENARIO_CONTEXTS=['في بداية الطفولة','في سنوات المدرسة','في المرحلة المتوسطة','في المرحلة الثانوية','عند بداية الشباب','أثناء الدراسة الجامعية','في أول وظيفة','في منتصف المسار المهني','عند تكوين أسرة','أثناء تربية الأبناء','في مرحلة الاستقرار','بعد تحقيق نجاح مهني','أثناء ضائقة مالية','مع توفر مدخرات جيدة','عند الانتقال لمدينة جديدة','في بلدك الحالي','أثناء رحلة خارجية','بعد خلاف مع صديق','مع دعم العائلة','عند تحمل مسؤولية جديدة','بعد خسارة فرصة','بعد إنجاز مهم','في مرحلة النضج','قرب التقاعد','في سنوات الخبرة المتقدمة'];
+const SCENARIOS = SCENARIO_BASES.flatMap((base,i)=>SCENARIO_CONTEXTS.map((ctx,j)=>({id:i*25+j,title:base[0]+' — '+ctx,description:base[1]+' '+ctx+'. عليك أن تختار ما يناسب أهدافك وظروفك.',kind:i%8,variant:j})));
+function recordDecision(text){state.decisionHistory=state.decisionHistory||[];state.decisionHistory.unshift('عمر '+state.age+': '+text);state.decisionHistory=state.decisionHistory.slice(0,12);$('decisionHistory').innerHTML=state.decisionHistory.map(x=>'<div class="list-line">'+x+'</div>').join('')}
+function applyScenarioChoice(s,choice){
+ const effects=[
+  ()=>{state.smart=Math.min(100,state.smart+ (choice?5:1));state.balance+=choice?-250:1000;return choice?'استثمرت وقتك في التعلم وتحسنت فرصك.':'اخترت مكسباً سريعاً مع تعلم أقل.'},
+  ()=>{state.fitness=Math.min(100,state.fitness+ (choice?5:0));state.health=Math.max(0,state.health-(choice?0:4));return choice?'طورت موهبتك بالتدريب المنتظم.':'تراجعت عن التدريب لتجنب الضغط.'},
+  ()=>{state.income=Math.max(0,state.income+(choice?500:1500));state.happy=Math.max(0,state.happy-(choice?0:4));return choice?'اخترت مساراً متوازناً.':'قبلت عرضاً أعلى دخلاً مع ضغط أكبر.'},
+  ()=>{state.familyTrust=Math.min(100,state.familyTrust+(choice?8:-5));state.happy=Math.max(0,state.happy+(choice?3:-3));return choice?'استمعت للعائلة واحتويت الخلاف.':'تمسكت بموقفك واحتجت وقتاً لإصلاح العلاقة.'},
+  ()=>{state.friends=Math.max(0,state.friends+(choice?1:0));state.balance+=choice?-100:0;return choice?'قدمت المساعدة وعززت الصداقة.':'وضعت حدوداً واضحة لوقتك ومواردك.'},
+  ()=>{state.balance+=choice?1200:-700;state.happy=Math.max(0,state.happy-(choice?0:2));return choice?'اخترت استثماراً حذراً.':'خاطرت أكثر وواجهت تقلباً مالياً.'},
+  ()=>{state.health=Math.max(0,state.health+(choice?5:-7));state.fitness=Math.max(0,state.fitness-(choice?0:3));return choice?'أخذت استراحة واهتممت بصحتك.':'واصلت رغم التعب.'},
+  ()=>{state.balance+=choice?-500:300;state.happy=Math.min(100,state.happy+(choice?5:0));return choice?'اخترت التغيير وخضت تجربة جديدة.':'فضّلت الاستقرار في الوقت الحالي.'}
+ ];
+ const result=effects[s.kind]();recordDecision(s.title+' — '+result);addLog(result);render();save();$('scenarioBox').innerHTML='<b>اكتمل السيناريو</b><p>'+result+'</p><small>قرارك سُجل في تاريخ حياتك.</small>';
+}
+function showScenario(){
+ if(state.dead){toast('انتهت هذه الحياة. ابدأ حياة جديدة لتكمل اللعب.');return}
+ const available=SCENARIOS.filter(x=>!(state.seenScenarios||[]).includes(x.id));if(!available.length){toast('استكشفت كل السيناريوهات في هذه الحياة!');return}
+ const s=available[Math.floor(Math.random()*available.length)];state.seenScenarios=state.seenScenarios||[];state.seenScenarios.push(s.id);
+ $('scenarioBox').innerHTML='<b>🎭 '+s.title+'</b><p>'+s.description+'</p><div class="scenario-actions"><button class="scenario-choice" id="scenarioA">الخيار الأول: أختار الطريق المتوازن</button><button class="scenario-choice" id="scenarioB">الخيار الثاني: أجرب طريقاً مختلفاً</button></div>';
+ $('scenarioA').onclick=()=>applyScenarioChoice(s,1);$('scenarioB').onclick=()=>applyScenarioChoice(s,0);$('scenarioCount').textContent=(SCENARIOS.length-(state.seenScenarios||[]).length)+' سيناريو متبقٍ';save();
+}
+function showFeatureCatalog(domain){
+ const list=FEATURE_LIST.filter(x=>!domain||x.domain===domain);const dlg=document.createElement('dialog');dlg.innerHTML='<div class="dialog-head"><h2>'+ (domain||'كل أنظمة الحياة')+'</h2><button class="close-btn">×</button></div><div class="feature-list">'+list.map((f,i)=>'<div class="feature-item"><span><b>'+f.name+'</b><small style="display:block;color:var(--muted)">'+f.domain+'</small></span><button data-feature="'+f.id+'">تفعيل</button></div>').join('')+'</div>';document.body.appendChild(dlg);dlg.querySelector('.close-btn').onclick=()=>dlg.close();dlg.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>{const f=list.find(x=>x.id===b.dataset.feature);activateFeature(f);dlg.close()});dlg.addEventListener('close',()=>dlg.remove());dlg.showModal();
+}
+function activateFeature(f){
+ if(state.dead){toast('لا يمكن تنفيذ نشاط بعد نهاية الحياة');return}
+ const cost=state.age<15?0:150; if(state.balance<cost){toast('تحتاج إلى 150 ريالاً لتفعيل هذا النشاط');return}
+ state.balance-=cost;state.smart=Math.min(100,state.smart+1);state.happy=Math.min(100,state.happy+1);state.experience=(state.experience||0)+10;
+ if(/كرة|رياض|جري|لياقة|تمارين/.test(f.name))state.fitness=Math.min(100,state.fitness+3);
+ if(/صحة|طبيب|فحص|نوم|تغذية|ماء/.test(f.name))state.health=Math.min(100,state.health+3);
+ if(/عمل|مشروع|شركة|تسويق|وظيفة|مهنة/.test(f.name)&&state.age>=18)state.income+=100;
+ addLog('مارست نظام: '+f.name+'. اكتسبت خبرة وتقدماً.');recordDecision('تفعيل '+f.name);render();save();toast('تم تفعيل: '+f.name);
+}
+function initExpansion(){
+ $('featureCount').textContent=FEATURE_LIST.length+' إضافة';$('scenarioCount').textContent=SCENARIOS.length+' سيناريو';$('domainCount').textContent=Object.keys(FEATURE_DOMAINS).length+' مجالاً';
+ $('domainGrid').innerHTML=Object.entries(FEATURE_DOMAINS).map(([name,items])=>'<button class="domain-card" data-domain="'+name+'"><b>'+name+'</b><small>'+items.length+' أنظمة فرعية</small></button>').join('');
+ $('domainGrid').querySelectorAll('[data-domain]').forEach(b=>b.onclick=()=>showFeatureCatalog(b.dataset.domain));$('showFeaturesBtn').onclick=()=>showFeatureCatalog();$('newScenarioBtn').onclick=showScenario;
+ if(state.decisionHistory)recordDecision(state.decisionHistory[0]||'');
+}
+// preserve expansion progress with the normal save system
+const oldSave=save;save=function(){localStorage.setItem('rahletLifeSave',JSON.stringify(state));toast('تم حفظ حياتك بنجاح')};
+const oldNextYear=nextYear;nextYear=function(){oldNextYear();if(state.age>0&&!state.dead&&Math.random()<.7)showScenario()};
+initExpansion();
+$('nextYearBtn').onclick=nextYear;$('quickYearBtn').onclick=nextYear;
+
+  </script>
+</body>
+</html>
