@@ -118,7 +118,18 @@
         <div class="page-title"><h1>🌍 عالم الحياة</h1><p>أنظمة مترابطة ومواقف تتغير بحسب قراراتك وعُمرك وظروفك.</p></div>
         <div class="panel expansion-hero"><div><b>موسوعة الأنظمة</b><h2 id="featureCount">220+ إضافة</h2><small>أنظمة الحياة موزعة على 22 مجالاً رئيسياً</small></div><button class="primary-btn" id="showFeaturesBtn">استكشف الأنظمة</button></div>
         <div class="panel"><div class="section-heading" style="margin-top:0"><h2>🎭 محرك السيناريوهات</h2><span class="count" id="scenarioCount">1000+ سيناريو</span></div><p class="muted" style="font-size:13px;line-height:1.8">كل موقف يتأثر بمرحلتك العمرية ووضعك المالي وتعليمك وعلاقاتك. قراراتك تترك أثراً على أحداث السنوات القادمة.</p><div class="scenario-box" id="scenarioBox"><b>هل أنت مستعد لموقف جديد؟</b><p>ابدأ سيناريو تفاعلياً وشاهد كيف تتغير حياتك.</p></div><button class="primary-btn full" id="newScenarioBtn">ابدأ سيناريو جديد 🎲</button></div>
-        <div class="section-heading"><h2>مجالات الحياة</h2><span class="muted" id="domainCount">22 مجالاً</span></div><div id="domainGrid" class="domain-grid"></div>
+        <div class="panel" id="careerHub">
+      <div class="section-heading" style="margin-top:0"><h2>مساراتك ومستقبلك</h2><span class="age-chip">تطوير مستمر</span></div>
+      <p class="empty-state">اختر مساراً وابدأ ببناء خبرتك خطوة بخطوة. تتغير الفرص بحسب العمر والتعليم والمهارات.</p>
+      <div class="activity-grid">
+        <button class="activity-card" id="studyTrackBtn"><span>📚</span><b>الدراسة والتخصص</b><small id="studyTrackStatus">تطوير المؤهل العلمي</small></button>
+        <button class="activity-card" id="careerTrackBtn"><span>💼</span><b>المسار الوظيفي</b><small id="careerTrackStatus">بناء الخبرة والترقيات</small></button>
+        <button class="activity-card" id="footballTrackBtn"><span>⚽</span><b>مسيرة كرة القدم</b><small id="footballTrackStatus">ابدأ من الهواية إلى الاحتراف</small></button>
+        <button class="activity-card" id="familyTrackBtn"><span>🏡</span><b>الحياة العائلية</b><small id="familyTrackStatus">العلاقات والمسؤوليات</small></button>
+      </div>
+      <div id="careerTrackResult" class="scenario-box" aria-live="polite">كل مسار يحتوي على قرارات وتطورات تؤثر في حياتك.</div>
+    </div>
+    <div class="section-heading"><h2>مجالات الحياة</h2><span class="muted" id="domainCount">22 مجالاً</span></div><div id="domainGrid" class="domain-grid"></div>
         <div class="panel"><b>سجل القرارات والنتائج</b><div id="decisionHistory" class="decision-history"><p class="empty-state">ستظهر هنا نتائج قراراتك المهمة.</p></div></div>
       </section>
     </main>
@@ -282,6 +293,70 @@ const oldSave=save;save=function(){localStorage.setItem('rahletLifeSave',JSON.st
 const oldNextYear=nextYear;nextYear=function(){oldNextYear();if(state.age>0&&!state.dead&&Math.random()<.7)showScenario()};
 initExpansion();
 $('nextYearBtn').onclick=nextYear;$('quickYearBtn').onclick=nextYear;
+
+  
+
+// DEVELOPMENT UPDATE 03 — connected life paths, progression and meaningful choices.
+// This update extends the existing save model and keeps compatibility with older saves.
+(function installLifePaths(){
+  const priorRender = render;
+  const clamp = n => Math.max(0, Math.min(100, Number(n)||0));
+  const ensurePaths = () => {
+    state.paths = state.paths || {studyLevel:0, careerLevel:0, footballLevel:0, footballClub:'لاعب هاوٍ', footballGoals:0, certificates:0, familyLevel:0, experience:0};
+    ['studyLevel','careerLevel','footballLevel','footballGoals','certificates','familyLevel','experience'].forEach(k=>{state.paths[k]=Number(state.paths[k]||0)});
+  };
+  function pathMessage(message){
+    const box=$('careerTrackResult'); if(box) box.innerHTML='<b>آخر تطور</b><p>'+message+'</p>';
+    addLog(message); render(); save(); toast(message);
+  }
+  function choosePath(title, choices){
+    if(state.dead){toast('انتهت هذه الحياة.');return}
+    const dlg=document.createElement('dialog');
+    dlg.innerHTML='<div class="dialog-head"><h2>'+title+'</h2><button class="close-btn" type="button">×</button></div><div class="feature-list">'+choices.map((c,i)=>'<button class="scenario-choice" data-choice="'+i+'">'+c.label+'<small style="display:block">'+c.detail+'</small></button>').join('')+'</div>';
+    document.body.appendChild(dlg); dlg.querySelector('.close-btn').onclick=()=>dlg.close();
+    dlg.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{const c=choices[Number(b.dataset.choice)];dlg.close();c.run()});
+    dlg.addEventListener('close',()=>dlg.remove());dlg.showModal();
+  }
+  function studyPath(){
+    ensurePaths();
+    if(state.age<4){toast('ستبدأ رحلتك التعليمية عندما تكبر قليلاً.');return}
+    const options=[];
+    if(state.age<18) options.push({label:'الاجتهاد في الدراسة',detail:'تكلفة 100 ريال • ذكاء وخبرة دراسية',run:()=>{if(state.balance<100){toast('رصيدك لا يكفي.');return}state.balance-=100;state.smart=clamp(state.smart+6);state.paths.studyLevel++;state.paths.experience+=8;state.education=state.age<13?'المرحلة الابتدائية — متقدم':state.age<16?'المرحلة المتوسطة — متقدم':'المرحلة الثانوية — متقدم';pathMessage('اجتهدت في دراستك وارتفع مستواك العلمي.')}});
+    if(state.age>=16) options.push({label:'الاستعداد لاختبار القبول',detail:'يتطلب ذكاء 35 على الأقل • يرفع فرص الجامعة',run:()=>{if(state.smart<35){toast('طوّر ذكاءك إلى 35 أولاً.');return}state.paths.certificates++;state.paths.studyLevel+=2;state.education='مؤهل لاختبارات القبول الجامعي';pathMessage('استعددت لاختبارات القبول وأصبحت أقرب للتخصص الذي تريده.')}});
+    if(state.age>=18) options.push({label:'دراسة جامعية أو دبلوم',detail:'رسوم 3,000 ريال • مؤهل وخبرة',run:()=>{if(state.balance<3000){toast('تحتاج إلى 3,000 ريال.');return}state.balance-=3000;state.paths.studyLevel+=3;state.paths.certificates++;state.smart=clamp(state.smart+8);state.education='طالب تعليم عالٍ';pathMessage('التحقت ببرنامج تعليمي وبدأت بناء مؤهلك المهني.')}});
+    choosePath('الدراسة والتخصص',options);
+  }
+  function careerPath(){
+    ensurePaths(); if(state.age<16){toast('يمكنك الاستعداد للمهنة بالتعلم حتى تبلغ سن العمل.');return}
+    choosePath('المسار الوظيفي',[
+      {label:'تدريب مهني',detail:'تكلفة 500 ريال • خبرة ومهارة',run:()=>{if(state.balance<500){toast('تحتاج إلى 500 ريال.');return}state.balance-=500;state.paths.experience+=20;state.smart=clamp(state.smart+3);pathMessage('أنهيت تدريباً مهنياً وأضفت خبرة إلى سيرتك الذاتية.')}},
+      {label:'التقديم على وظيفة',detail:'يتطلب 18 عاماً • فرصة للحصول على دخل',run:()=>{if(state.age<18){toast('التوظيف متاح من عمر 18 عاماً.');return}if(state.paths.experience<10&&state.smart<25){toast('ارفع خبرتك أو ذكاءك قبل التقديم.');return}if(Math.random()<Math.min(.9,.45+state.smart/250+state.paths.experience/300)){state.job=state.paths.careerLevel?'موظف ذو خبرة':'موظف مبتدئ';state.income=Math.max(state.income,state.paths.careerLevel?8500:5000);state.paths.careerLevel++;state.paths.experience+=15;pathMessage('نجحت في الحصول على وظيفة جديدة: '+state.job+'.')}else{state.paths.experience+=5;pathMessage('لم يحالفك القبول هذه المرة، لكنك اكتسبت خبرة من المقابلة.')}}},
+      {label:'طلب ترقية',detail:'يتطلب وظيفة وخبرة 30 • زيادة في الراتب',run:()=>{if(!state.income||state.paths.experience<30){toast('تحتاج إلى وظيفة وخبرة 30 على الأقل.');return}state.income=Math.round(state.income*1.2);state.paths.careerLevel++;state.paths.experience+=10;pathMessage('حصلت على ترقية وزاد راتبك بنسبة 20٪.')}}
+    ]);
+  }
+  function footballPath(){
+    ensurePaths(); if(state.age<6){toast('أنت صغير على الانضمام إلى أكاديمية. العب وتدرّب أولاً.');return}
+    choosePath('مسيرة كرة القدم',[
+      {label:'تدريب فردي',detail:'تحسين اللياقة والمهارة',run:()=>{state.fitness=clamp(state.fitness+7);state.paths.footballGoals++;state.paths.experience+=3;pathMessage('أنهيت تدريباً فردياً ولفتت مهاراتك الانتباه.')}},
+      {label:'اختبار أكاديمية',detail:'يتطلب 10 سنوات ولياقة 35 • تكلفة 300 ريال',run:()=>{if(state.age<10||state.fitness<35){toast('تحتاج إلى عمر 10 سنوات ولياقة 35.');return}if(state.balance<300){toast('تحتاج إلى 300 ريال.');return}state.balance-=300;if(Math.random()<Math.min(.9,.35+state.fitness/180+state.paths.footballGoals/100)){state.paths.footballLevel=Math.max(1,state.paths.footballLevel);state.paths.footballClub='أكاديمية ناشئين';pathMessage('تم قبولك في أكاديمية ناشئين. أصبحت لديك تدريبات منتظمة ومباريات.')}else pathMessage('لم تجتز الاختبار هذه المرة. واصل التدريب وحاول مجدداً.')}},
+      {label:'تجربة احتراف',detail:'يتطلب 18 سنة ومستوى أكاديمية وخبرة رياضية',run:()=>{if(state.age<18||!state.paths.footballLevel){toast('تحتاج إلى بلوغ 18 عاماً والانضمام إلى أكاديمية أولاً.');return}if(state.fitness<60){toast('ارفع لياقتك إلى 60 قبل تجربة الاحتراف.');return}state.paths.footballLevel=2;state.paths.footballClub='لاعب محترف';state.income=Math.max(state.income,9000);state.job='لاعب كرة قدم محترف';pathMessage('وقّعت عقداً احترافياً وبدأت مسيرتك لاعباً محترفاً!')}},
+      {label:'مباراة مهمة',detail:'تزيد الخبرة وقد ترفع الشهرة',run:()=>{if(state.paths.footballClub==='لاعب هاوٍ'){toast('انضم إلى أكاديمية أولاً لتشارك في المباريات الرسمية.');return}state.paths.experience+=8;state.fame=clamp(state.fame+(Math.random()<.5?3:1));state.fitness=clamp(state.fitness-3);pathMessage('شاركت في مباراة وقدمت أداءً جيداً واكتسبت خبرة جديدة.')}}
+    ]);
+  }
+  function familyPath(){
+    ensurePaths();
+    choosePath('الحياة العائلية',[
+      {label:'قضاء وقت مع العائلة',detail:'يحسن السعادة والثقة العائلية',run:()=>{state.familyTrust=clamp(state.familyTrust+7);state.happy=clamp(state.happy+5);state.paths.familyLevel++;pathMessage('قضيت وقتاً مميزاً مع عائلتك وتقوّت الروابط بينكم.')}},
+      {label:'تطوير العلاقة',detail:'يتطلب 18 عاماً ووجود شريك',run:()=>{if(state.age<18||!state.partner){toast('تحتاج إلى عمر 18 عاماً ووجود شريك حياة.');return}state.familyTrust=clamp(state.familyTrust+5);state.happy=clamp(state.happy+4);state.paths.familyLevel++;pathMessage('اهتممت بعلاقتك وناقشتما خطط المستقبل معاً.')}},
+      {label:'الزواج',detail:'يتطلب علاقة عاطفية و18 عاماً و5,000 ريال',run:()=>{if(state.age<18||!state.partner||state.married){toast('تحتاج إلى شريك حياة، وألا تكون متزوجاً بالفعل.');return}if(state.balance<5000){toast('تحتاج إلى 5,000 ريال لتجهيز الزواج.');return}state.balance-=5000;state.married=true;state.happy=clamp(state.happy+10);state.familyTrust=clamp(state.familyTrust+10);pathMessage('احتفلت بزواجك وبدأت مرحلة جديدة من حياتك العائلية.')}},
+      {label:'إنجاب طفل',detail:'يتطلب الزواج و21 عاماً وميزانية مستقرة',run:()=>{if(state.age<21||!state.married){toast('إنجاب الأبناء متاح بعد الزواج ومن عمر 21 عاماً.');return}if(state.income<2500&&state.balance<10000){toast('تحتاج إلى دخل مستقر أو مدخرات لا تقل عن 10,000 ريال.');return}state.children=(state.children||0)+1;state.happy=clamp(state.happy+8);pathMessage('استقبلت العائلة مولوداً جديداً. أصبحت مسؤولياتك أكبر ومكافآت الحياة أعمق.')}}
+    ]);
+  }
+  const originalRender=render;
+  render=function(){originalRender();ensurePaths();if($('studyTrackStatus'))$('studyTrackStatus').textContent=state.education+' • مستوى '+state.paths.studyLevel;if($('careerTrackStatus'))$('careerTrackStatus').textContent=state.job+' • خبرة '+state.paths.experience;if($('footballTrackStatus'))$('footballTrackStatus').textContent=state.footballClub+' • مباريات '+state.paths.footballGoals;if($('familyTrackStatus'))$('familyTrackStatus').textContent=(state.married?'متزوج':'غير متزوج')+' • الأبناء '+(state.children||0)};
+  $('studyTrackBtn').onclick=studyPath;$('careerTrackBtn').onclick=careerPath;$('footballTrackBtn').onclick=footballPath;$('familyTrackBtn').onclick=familyPath;
+  ensurePaths();render();
+})();
 
   </script>
 </body>
